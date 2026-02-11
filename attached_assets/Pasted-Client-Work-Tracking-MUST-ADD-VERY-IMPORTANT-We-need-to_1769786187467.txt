@@ -1,0 +1,206 @@
+Client Work Tracking (MUST ADD – VERY IMPORTANT)
+
+We need to add a Work Tracking system linked to Clients, Packages, Employees, and Dashboard stats.
+
+This is NOT optional – it is a core feature.
+
+1️⃣ What is “Work Tracking”?
+
+Each confirmed client can have one or more active services/packages.
+Each service must have real progress tracking, not static text.
+
+Example:
+
+Social Media – Gold Package
+
+Website Development
+
+Branding Package
+
+Each service has deliverables that must be tracked numerically.
+
+2️⃣ Where Work Tracking Appears
+
+Work Tracking data must appear in 4 places (all connected to same data):
+
+Client details page
+
+Work Tracking section (new page)
+
+Employee profile (based on responsibility)
+
+Main Dashboard (real numbers, not fake)
+
+3️⃣ Work Tracking Structure (Data Model)
+
+Each Client Service must include:
+
+Basic Info
+
+Client ID
+
+Service / Package ID
+
+Main Package (e.g. Social Media)
+
+Sub Package (e.g. Silver / Gold)
+
+Start Date
+
+End Date
+
+Status:
+
+Not Started
+
+In Progress
+
+Completed
+
+Delayed
+
+Responsibility
+
+Sales Employee (who brought the client)
+
+Execution Employee(s) (designer, developer, etc.)
+
+4️⃣ Deliverables Tracking (VERY IMPORTANT)
+
+Deliverables must be dynamic based on package type.
+
+Example: Social Media – Gold
+
+Posts:
+
+Total required: 20
+
+Completed: X
+
+Reels:
+
+Total required: 10
+
+Completed: X
+
+Stories:
+
+Total required: 30
+
+Completed: X
+
+Each item must have:
+
+Counter (completed / total)
+
+Progress percentage
+
+Auto update when numbers change
+
+Example: Website Development
+
+Design: Pending / Completed
+
+Development: Pending / Completed
+
+Testing: Pending / Completed
+
+Website Live: Yes / No
+
+5️⃣ Completion Logic
+
+When all deliverables = completed, service status becomes:
+✅ Completed
+
+Admin or responsible employee can click:
+👉 “Mark as Completed”
+
+When completed:
+
+Service moves to Completed Services
+
+Client appears under Finished / Archived Clients
+
+Data reflects immediately on Dashboard
+
+6️⃣ Dashboard Integration (REAL DATA ONLY)
+
+Main Dashboard must show:
+
+Active services count
+
+Completed services this month
+
+Delayed services
+
+Progress bars based on real deliverables
+
+Monthly completed work stats
+
+NO dummy data – everything must come from Work Tracking.
+
+7️⃣ Client Page Integration
+
+Inside each client card:
+
+Show active services
+
+Show progress summary:
+
+% completed
+
+Days remaining
+
+Button:
+
+“View Work Tracking”
+
+8️⃣ Employee Profile Integration
+
+Each employee profile must show different data based on role:
+
+Sales Employee
+
+Clients brought this month
+
+Revenue this month (ONLY current month)
+
+Active clients
+
+Rank this month (1st, 2nd, etc.)
+
+Execution Employee (Designer / Developer / AI / Video)
+
+Active services assigned
+
+Delayed tasks
+
+Completed tasks this month
+
+NOT sales numbers
+
+9️⃣ Permissions
+
+Admin: full access
+
+Sales:
+
+View only their clients
+
+View tracking (read-only or limited edit)
+
+Execution:
+
+Can update deliverables they are responsible for
+
+Cannot see financial data
+
+🔴 Final Notes (Critical)
+
+All pages MUST be connected to the same data source.
+
+No page should have independent or fake data.
+
+If data is updated in Work Tracking → it updates everywhere automatically.
+
+This feature is REQUIRED before considering the dashboard “complete”.

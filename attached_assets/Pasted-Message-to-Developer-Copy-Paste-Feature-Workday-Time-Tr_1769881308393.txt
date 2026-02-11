@@ -1,0 +1,181 @@
+Message to Developer (Copy/Paste)
+Feature: Workday Time Tracker (Home Page Widget) — Vevo UI
+
+I want to add a Time Tracker widget on the Dashboard (Home page).
+Design can be inspired by a circular timer OR a horizontal progress bar (either is fine), but it must follow Vevo’s brand UI (colors, typography, radius, spacing). Do NOT copy the sample UI exactly.
+
+1) What the widget does (Employee view)
+A) When employee opens dashboard
+
+If the employee has not started today:
+
+Show: “Start Work” button
+
+If already started:
+
+Show live timer: “Worked today: HH:MM:SS”
+
+Show status badge: Working / On Break / Ended
+
+B) Buttons
+
+Start Work
+
+Starts the day and begins counting time.
+
+Break
+
+Opens a modal: select break type:
+
+Lunch break
+
+Short break
+
+Meeting break
+
+Other (with optional note)
+
+On break, timer for “work” pauses and break timer runs.
+
+Resume
+
+Ends current break segment and resumes work timer.
+
+End Day
+
+Confirms: “Are you sure you want to end today?”
+
+Stops tracking and locks the day (cannot edit by employee unless admin reopens).
+
+2) Where the data goes (Storage + Linking)
+A) Data must be stored centrally (single source of truth)
+
+This must be persisted in DB/store (not only in component state).
+We need history per employee per date.
+
+B) Data model (minimum)
+type WorkSessionDay = {
+  id: string
+  employeeId: string
+  date: string // YYYY-MM-DD in company timezone
+  startAt: string // ISO
+  endAt?: string // ISO
+  status: "not_started" | "working" | "on_break" | "ended"
+  segments: Array<{
+    type: "work" | "break"
+    breakType?: "lunch" | "short" | "meeting" | "other"
+    note?: string
+    startAt: string // ISO
+    endAt?: string // ISO
+  }>
+  totals: {
+    workSeconds: number
+    breakSeconds: number
+  }
+  createdAt: string
+  updatedAt: string
+}
+
+C) How totals are calculated
+
+workSeconds = sum of all work segments (endAt-startAt)
+
+breakSeconds = sum of break segments
+
+If the day is still running, current segment uses now.
+
+Important: use a consistent timezone (e.g. Turkey time or configured company timezone), so date boundaries are correct.
+
+3) Admin-only visibility (in Settings or Admin Panel)
+A) Employees see only their own timer + today status
+
+No one else.
+
+B) Admin (Osama) sees everyone’s work hours
+
+Add a section under Settings (Admin only) or create Admin → Time Tracking page:
+
+Table of employees:
+
+Employee name + department
+
+Today worked hours
+
+Today break hours
+
+Start time / End time
+
+Status (Working / Break / Ended)
+
+Filters:
+
+Date picker (today default)
+
+Employee search
+
+Department filter
+
+C) Weekly/Monthly summary
+
+Add another view:
+
+Total worked hours per employee (week/month)
+
+Export button (CSV)
+
+4) Permissions / Roles (must respect login system)
+
+This feature must integrate with the existing auth/roles:
+
+role: admin (full access)
+
+role: employee (only own data)
+
+later: manager (optional)
+
+5) UI requirements (Vevo style)
+
+Use Vevo purple as primary
+
+Same rounded cards and spacing like the rest of the dashboard
+
+Icons consistent (lucide/shadcn)
+
+RTL support for Arabic + LTR support for English
+
+The timer icon/buttons must align correctly in both RTL/LTR
+
+6) Edge cases
+
+If employee closes browser, state persists (session remains active). On next open:
+
+If last status was “working” → continue counting
+
+If “on_break” → continue break timer
+
+Prevent multiple overlapping break segments.
+
+If employee ends day, disable Start/Break/Resume for that date (until admin reopens).
+
+7) Seed/Test data
+
+Please add at least:
+
+2 employees with some tracked sessions:
+
+one with lunch break
+
+one ended day
+So I can see it working instantly.
+
+Acceptance criteria
+
+Employee can Start → Break → Resume → End Day
+
+Time persists and resumes after refresh
+
+Admin can see all employees’ hours for selected date
+
+Works in Arabic and English UI + correct RTL/LTR alignment
+
+Uses Vevo branding, not the reference UI

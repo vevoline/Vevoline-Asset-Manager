@@ -1,0 +1,65 @@
+CRITICAL: Authentication, Login, Roles & Email Invitations (MUST BE IMPLEMENTED)
+
+1) Employees Login System (Mandatory)
+- Every employee MUST have:
+  - Email (used as username)
+  - Password
+  - Role & permissions
+- No one can access the dashboard unless logged in with email + password.
+
+2) Email Invitation Flow
+- When I add a new employee:
+  - System generates an account (email-based).
+  - An automatic email is sent from: vevoline00@gmail.com
+  - Email content:
+    - “You have been invited to VevoLine Dashboard”
+    - Login link
+    - Temporary password OR “Set your password” link.
+- Employee must set password before first login.
+
+3) Admin Account (Owner)
+- Create a permanent admin account for me:
+  - Email: osaamaanwar00@gmail.com
+  - Password: Osama@2910
+  - Role: Super Admin (full access to everything).
+- This account must always exist and cannot be deleted.
+
+4) Role-Based Access Control (RBAC)
+Each employee sees ONLY what they are allowed to see.
+
+Roles example:
+- Super Admin (Osama):
+  - Full access (clients, tracking, employees, finance, settings, sales, everything).
+- Sales:
+  - Clients (leads + confirmed)
+  - Sales dashboard
+  - Cannot see salaries or finance of other employees.
+- Execution (Design / Dev / Video / AI):
+  - Client Tracking
+  - Assigned clients only
+  - Cannot see sales revenue or other employees’ data.
+- Management:
+  - Reports, progress, overview
+  - Limited edit permissions.
+
+5) Logout (FIX – currently broken)
+- Logout must:
+  - Fully clear session/token
+  - Redirect to Login page
+  - Prevent access to dashboard after logout (even if URL is opened manually).
+- If user is not logged in → redirect automatically to Login page.
+
+6) Security Rules
+- Dashboard routes must be protected.
+- Direct URL access without login = BLOCKED.
+- Session expires after inactivity (configurable).
+
+7) Future-ready (important)
+- System must support:
+  - Password reset via email
+  - Change password
+  - Deactivate employee (cannot log in)
+  - Audit log (who logged in / actions later)
+
+This authentication system is a TOP PRIORITY.
+Do NOT continue UI features before fixing login, logout, roles, and email invitations.

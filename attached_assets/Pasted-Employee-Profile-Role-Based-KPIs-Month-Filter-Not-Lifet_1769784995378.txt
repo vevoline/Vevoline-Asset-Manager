@@ -1,0 +1,179 @@
+Employee Profile: Role-Based KPIs + Month Filter (Not Lifetime Totals)
+1) Problem
+
+Currently the Employee Profile shows generic stats for everyone (clients, revenue, etc.).
+This is wrong because:
+
+Sales employees need sales KPIs (this month only)
+
+Tech/Design/Execution employees need delivery/workload KPIs (this month only)
+
+Management/Admin might need overview KPIs
+
+Also, numbers like “Revenue $18,000” should be for the selected month (e.g., Jan 2026), not lifetime totals.
+
+2) Required: Global Month Filter for Employee Profile
+
+Add a month selector at the top of the employee profile modal/page:
+
+Default: current month
+
+User can change month (same month picker used in Goals)
+
+All employee KPIs and lists must refresh based on this selected month
+
+Important:
+KPIs should be computed from the central data store using:
+
+Service start/end dates
+
+Invoice dates
+
+Payment dates
+
+Deal closed dates
+
+Delivery due dates / status
+
+3) Role-Based Employee KPI Panels (Different Per Department)
+A) Sales Department (مبيعات)
+
+Show Sales-focused KPIs (for selected month only):
+
+KPIs
+
+Deals Closed (Confirmed Clients) this month
+
+Leads Added this month
+
+Leads Converted this month (conversion rate %)
+
+Total Sold Value this month (sum of confirmed services/invoices)
+
+Collected Payments this month (optional if finance exists)
+
+Top Sold Packages this month (Top 3)
+
+Pipeline value (sum of open leads expected value)
+
+Ranking / Position this month (1st, 2nd, 3rd…)
+
+Lists
+
+Closed deals list (client name, package, value, date)
+
+Active leads list (stage, expected close date, value)
+
+Notes / follow-ups due (optional)
+
+Visual
+
+Mini chart: Sales trend by week (for selected month)
+
+B) Execution / Tech / Design (تنفيذ / تطوير / تصميم)
+
+Show delivery/work tracking KPIs (for selected month only):
+
+KPIs
+
+Assigned Active Services this month
+
+Completed Services this month
+
+Overdue Services (late delivery) this month
+
+Due Soon (next 7 days) count
+
+Workload Score (optional): sum of deliverables targets
+
+Average completion rate across assigned services
+
+Lists
+
+Current assigned services (client, service, due date, status, progress bar)
+
+Overdue items list (highlight red)
+
+Completed this month list
+
+Visual
+
+Progress breakdown chart:
+
+Not started / In progress / Review / Completed
+
+C) Account/Project Management (إدارة العملاء / عمليات)
+
+Show coordination KPIs:
+
+KPIs
+
+Active Clients managed this month
+
+Services due this month
+
+Client satisfaction status (optional)
+
+Open issues/tickets (optional)
+
+Renewals due this month
+
+D) Admin/Management (إدارة)
+
+Show overview KPIs:
+
+Total revenue this month
+
+Total expenses this month
+
+Net profit this month
+
+Active clients
+
+Completed services
+
+Sales ranking widget
+
+4) Salary Display Rules
+
+Salary panel should depend on payment type:
+
+If Monthly salary:
+
+Show “Salary: {amount} {currency} / monthly”
+
+If Per service/project:
+
+Show “Rate: {amount} {currency} / per service” (or per project)
+
+Show “Earnings this month” (calculated based on completed assigned services if applicable)
+
+Remove “weekly dues” completely.
+
+5) Data Accuracy Rules (Single Source of Truth)
+
+All KPIs must be computed from:
+
+Clients module (confirmed + leads)
+
+Services/Work Tracking module (assigned employees, status, deliverables progress, due dates)
+
+Invoices/Finance module (dates, amounts, currency, paid/unpaid)
+
+No fake values per page. Same data store used everywhere.
+
+6) Acceptance Criteria
+
+This is done only if:
+
+Employee profile has a Month selector
+
+Sales employees show Sales KPIs only (month-based)
+
+Tech/Design employees show Delivery KPIs only (month-based)
+
+Salary display matches payment type
+
+Overdue/due soon logic works for execution employees
+
+Numbers match Dashboard and Clients modules for the same month

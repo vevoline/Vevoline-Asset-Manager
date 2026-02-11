@@ -1,0 +1,165 @@
+Clients “Completed / Archived” Enhancement (Vevoline)
+Goal
+
+When a client’s work is finished, the client should move to a separate section:
+✅ Completed Clients (تم الانتهاء)
+(Instead of calling it “Archived”)
+
+And inside completed clients, I need full historical details:
+
+What package/services they bought
+
+Start/end dates
+
+Which month(s) this work belongs to
+
+Country
+
+Which employee brought the client (sales/source)
+
+1) Rename & Change the Concept
+
+Replace “Archived” with:
+
+✅ Completed (تم الانتهاء)
+
+This means:
+
+The client finished all services/projects
+
+No active work currently
+
+We keep full history for reference
+
+Optional later:
+
+Add “Archived” only for deleted/blocked clients, but for now we mainly need Completed.
+
+2) Completion Logic (When does a client become “Completed”?)
+Option A (Manual Button)
+
+Add an action on a confirmed client:
+✅ Mark Client as Completed
+
+Option B (Auto)
+
+If all service items inside that client are set to Completed, then the client becomes Completed automatically.
+
+Best approach:
+
+Support both:
+
+Auto completion
+
+Manual override (Admin only)
+
+3) Completed Clients View (New Tab)
+
+In Clients page, add tabs:
+
+Confirmed Clients (Active)
+
+Leads
+
+✅ Completed Clients (تم الانتهاء)
+
+Completed list should show quick summary + expandable details.
+
+4) What I Must See For Each Completed Client
+
+For every completed client row/card, display:
+
+Client Info
+
+Client name + company name
+
+Country
+
+Contact info
+
+“Who brought this client?”
+
+Add field to every confirmed client:
+✅ Acquired By / Sales Owner / Client Source Employee
+
+Dropdown from Employees list
+
+This should be visible on the client card:
+
+“Brought by: Ahmed” (example)
+
+5) Completed Client Details (Expand / View Services History)
+
+When clicking “View Services” or expanding the client, show a table of services they bought:
+
+For each service/project:
+
+Service category (Social Media / Website / Branding / AI …)
+
+Package selected (main + sub-package name)
+
+Start date
+
+End date (completion date)
+
+Duration (optional)
+
+Month/Year label (example: Jan 2026)
+
+Status = Completed
+
+Price + Currency (optional)
+
+Also show a summary at top:
+
+Total services completed
+
+First start date
+
+Last completion date
+
+Total value (optional if you want)
+
+6) Filters & Search (Important)
+
+In Completed Clients tab, allow filtering by:
+
+Month (which month it was completed)
+
+Country
+
+Employee (who brought client)
+
+Service category
+
+Also keep search by name/company.
+
+7) Dashboard Integration (Optional but Recommended)
+
+Home dashboard should include:
+
+“Completed this month” count
+
+And clickable to show completed clients/services list
+
+8) Acceptance Criteria
+
+This is complete only if:
+
+“Completed Clients (تم الانتهاء)” exists as its own tab
+
+Completed clients show:
+
+Packages/services taken
+
+Start + end dates
+
+Month/year
+
+Country
+
+“Brought by” employee
+
+Client moves to Completed when all services are completed (or manual button)
+
+Completed clients remain searchable and filterable

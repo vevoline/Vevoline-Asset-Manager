@@ -1,0 +1,163 @@
+Packages Module – Improvements + Dashboard Display + Client Integration (Vevoline)
+Goal
+
+Make Packages a core module that:
+
+Appears in the Home Dashboard with useful insights
+
+Can be selected when creating a Confirmed Client Service
+
+Supports multi-currency pricing properly
+
+1) Package Data Model (What a Package Must Contain)
+Required Fields
+
+Package Name (Arabic + English optional)
+
+Service Category (dropdown):
+
+Social Media
+
+Website
+
+App
+
+AI
+
+Branding/Logo
+
+Custom
+
+Price
+
+Currency (TRY / USD / EUR / SAR)
+
+Billing Type:
+
+One-time
+
+Monthly
+
+Quarterly
+
+Yearly
+
+Description (short)
+
+Features (list / bullets)
+
+Optional but Useful
+
+Duration (e.g. “30 days”, “3 months”)
+
+Is Active (toggle) → hide/show in selection
+
+Notes (internal)
+
+✅ Important: Package must support price + currency (not only number).
+
+2) Packages Page UI (Better than current)
+
+Instead of just a simple form, show packages as cards/table with:
+
+Package Name
+
+Category
+
+Price + Currency
+
+Billing type (Monthly/One-time)
+
+Status (Active/Inactive)
+
+Quick actions: Edit / Duplicate / Archive
+
+3) Show Packages in the Home Dashboard (Main Page)
+
+Add a “Packages Overview” widget/section on the Dashboard.
+
+What to show (Useful)
+
+Total packages count
+
+Active packages count
+
+Top 3 packages used by clients (most selected)
+
+Quick button: + Add Package
+
+Optional:
+
+Revenue by package (if invoices linked later)
+
+This should make it easy to manage packages without opening the packages page every time.
+
+4) Client Integration: Select Package When Adding a Client
+
+When adding a Confirmed Client (or adding a Service Item inside a client):
+
+Requirement
+
+Instead of typing service details manually every time:
+
+Show a dropdown: Select Package
+
+Pull packages from the Packages module
+
+Behavior
+
+User selects a package → auto-fill:
+
+Service category
+
+Package name
+
+Price
+
+Currency
+
+Billing type
+
+Features (optional)
+
+User can still override price if admin wants (optional)
+
+✅ The client should be able to select one of the packages we already created, and that’s it.
+
+5) Multi-Currency Rules
+
+Each package has its own currency
+
+In the UI always show:
+
+Price + currency (example: 350 USD)
+
+Do not assume one currency globally for packages
+
+6) Add Test Packages (So I Can See It Working)
+
+Please create sample packages automatically:
+
+Social Media – Monthly – 300 USD
+
+Website – One-time – 600 USD
+
+Logo/Branding – One-time – 150 EUR
+
+AI Service – Monthly – 5000 TRY
+
+Then in Add Client → package dropdown should show these packages.
+
+7) Acceptance Criteria
+
+This is complete only if:
+
+Packages support price + currency + billing type
+
+Packages appear as a dashboard widget
+
+When adding a confirmed client service, user can select a package from the list
+
+Selecting a package auto-fills relevant fields
+
+Works in Arabic RTL + English LTR

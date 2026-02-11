@@ -1,0 +1,218 @@
+Employees Module Upgrade: More Roles/Departments + Payment Type + Login & Permissions + Email Invitations
+1) Expand Employee Departments & Job Titles (More Options)
+
+Current issue: Departments list is too limited (Sales / Delivery / Admin only).
+
+Required update:
+Add a richer structure:
+
+A) Department (high-level)
+
+Management (الإدارة)
+
+Sales (المبيعات)
+
+Design (التصميم)
+
+Development (التطوير)
+
+AI (الذكاء الاصطناعي)
+
+Marketing/Ads (الإعلانات)
+
+Content (المحتوى)
+
+Operations/Account (إدارة العملاء)
+
+Finance (المالية)
+
+B) Job Title (role) (detailed)
+
+Allow free-text + quick templates, e.g.:
+
+General Manager
+
+Sales Manager / Sales Rep
+
+Account Manager
+
+Graphic Designer
+
+Video Editor / Motion Designer
+
+Web Developer
+
+Mobile App Developer
+
+AI Specialist
+
+Media Buyer
+
+Content Creator / Copywriter
+
+SEO Specialist
+
+Important:
+Store job title in Arabic + English (optional but recommended).
+
+2) Employee Payment Settings (Monthly vs Per Service/Project)
+
+We need salary configuration per employee.
+
+Add fields:
+
+Payment Type:
+
+Monthly Salary
+
+Per Service/Project
+
+Currency (TRY, USD, EUR, SAR)
+
+If Monthly:
+
+Monthly Amount
+
+If Per Service/Project:
+
+Rate Amount
+
+Rate Unit (Per Service / Per Project / Per Task)
+
+UI behavior:
+Show conditional inputs depending on payment type.
+Remove any “weekly due” logic.
+
+3) Employee Account Login (Email + Password) + Permissions
+
+We need real authentication so each employee can log in and only see allowed sections.
+
+A) Authentication Model
+
+Each employee has:
+
+Work Email (unique)
+
+Account Status (Active/Inactive)
+
+Role/Permission set
+
+Security requirements:
+
+NEVER store passwords as plain text.
+
+Hash passwords (bcrypt/argon2).
+
+Prefer “Invite flow” instead of admin manually setting passwords.
+
+B) Invite Flow (Recommended)
+
+When admin creates employee:
+
+System sends an invitation email:
+
+“You’ve been invited to Vevoline Dashboard”
+
+Button: “Set your password”
+
+Link expires (24h or 48h)
+
+Employee sets their own password.
+
+C) Permissions / RBAC
+
+Create permission groups, for example:
+
+Admin (Osama):
+
+Full access (all modules + settings)
+
+Manager:
+
+Dashboard, Clients, Packages, Invoices, Employees (read/edit), Finance (read)
+
+Sales:
+
+Sales module, Leads, Clients (limited), cannot access Finance full
+
+Delivery/Execution:
+
+Assigned clients/services only + Goals (read), cannot edit finance/packages
+
+Finance:
+
+Finance + invoices only
+
+Granular permissions (examples):
+
+view_dashboard
+
+manage_clients
+
+manage_leads
+
+manage_packages
+
+manage_invoices
+
+manage_employees
+
+view_finance / edit_finance
+
+manage_goals
+
+manage_sales
+
+4) Email Sender Requirements
+
+Goal:
+Invitation emails should be sent from: vevoline00@gmail.com
+
+Implementation notes:
+
+Use an SMTP provider (Gmail SMTP or better: SendGrid/Mailgun).
+
+Gmail SMTP has limits; for production use a proper email provider.
+
+Email content:
+
+Arabic default + English toggle if needed
+
+“We sent you an email to activate your dashboard account.”
+
+5) Default Language & Access
+
+Default UI language: Arabic (RTL)
+
+English is secondary
+
+Currency selector: TRY / USD / EUR / SAR
+
+6) Admin Account (Important Security Note)
+
+Do NOT hardcode admin password in code.
+Instead:
+
+Create an “owner/admin” user in a seed script for local testing only
+
+For production: admin sets password securely
+
+If you need a test admin for demo:
+
+Use environment variables, not hardcoded values.
+
+7) Acceptance Criteria
+
+This is done only if:
+
+Departments & job titles expanded (Arabic+English supported)
+
+Payment type & currency implemented for each employee
+
+Login works with invitation + set-password flow
+
+Permissions restrict access properly
+
+Invitation email sent from vevoline00@gmail.com
+
+No plain-text passwords in storage or code

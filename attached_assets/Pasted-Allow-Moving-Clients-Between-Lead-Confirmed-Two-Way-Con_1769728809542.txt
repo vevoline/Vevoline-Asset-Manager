@@ -1,0 +1,182 @@
+Allow Moving Clients Between Lead ↔ Confirmed (Two-Way Conversion)
+Goal
+
+I want full flexibility to move a client both ways between:
+
+Lead (Potential Client)
+
+Confirmed Client
+
+Because in real life:
+
+A confirmed client might pause or cancel and return to negotiation
+
+A lead might become confirmed, then later go back to potential
+
+1) Two-Way Conversion Actions
+A) From Lead → Confirmed Client
+
+Already exists, but must stay:
+
+Action:
+✅ Convert to Confirmed Client
+
+Behavior:
+
+Lead status becomes Converted / Won
+
+Create or update Confirmed Client record
+
+Carry over all basic info (name, company, contact, country, notes, negotiator)
+
+Open “Add First Service” step
+
+B) From Confirmed Client → Lead (NEW)
+
+Add a new action on confirmed clients:
+
+Action:
+🔄 Convert back to Lead
+
+When to use:
+
+Client paused project
+
+Client cancelled before completion
+
+Client wants to renegotiate
+
+Client may return later
+
+2) Behavior When Converting Confirmed → Lead
+
+When clicking Convert back to Lead:
+
+Required Rules
+
+Client is removed from “Confirmed Clients” list
+
+Client appears in “Leads” list
+
+Lead pipeline stage should be set to:
+
+Negotiation (default)
+
+Admin can change it manually
+
+Data Handling
+
+Keep client basic info:
+
+Name
+
+Company
+
+Email
+
+Phone
+
+Country
+
+Notes
+
+Keep negotiator / sales owner
+
+Services behavior (important):
+
+Existing services become Inactive / Cancelled
+
+They remain in history (read-only)
+
+Do NOT count as active services
+
+3) Safeguards & Confirmations
+
+Before converting Confirmed → Lead:
+
+Show confirmation modal:
+
+“This client will be moved back to Leads.
+All active services will be paused and marked as inactive.
+You can convert the client back to Confirmed at any time.”
+
+Buttons:
+
+Cancel
+
+Confirm Conversion
+
+(Admin only, or permission-based)
+
+4) Visual Indicators
+
+In Leads list, show a small badge if this lead was previously a confirmed client:
+
+Example: “Previously Active”
+
+In Confirmed Clients list, show badge if client came from a lead:
+
+Example: “Converted from Lead”
+
+This helps tracking history.
+
+5) Status Logic Summary (Very Important)
+Lead Statuses:
+
+New
+
+Contacted
+
+Proposal Sent
+
+Negotiation
+
+Won (Converted)
+
+Lost
+
+Confirmed Client Statuses:
+
+Active
+
+On Hold
+
+Completed
+
+Expired
+
+Conversion rules:
+
+Lead → Confirmed = Won
+
+Confirmed → Lead = Negotiation (default)
+
+6) Dashboard & Counts Impact
+
+When converting:
+
+Client counts update instantly:
+
+Leads count
+
+Confirmed clients count
+
+Active services/widgets update
+
+Completed/active numbers adjust correctly
+
+7) Acceptance Criteria
+
+This feature is complete only if:
+
+Leads can be converted to Confirmed clients
+
+Confirmed clients can be converted back to Leads
+
+No data is lost during conversion
+
+Services are preserved as history
+
+Dashboard numbers update correctly
+
+Works in Arabic (RTL) and English (LTR)

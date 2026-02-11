@@ -1,0 +1,150 @@
+Clients: Multi Sales Owners + Multi Assigned Staff + Show Role + Clickable Employee Profile
+1) Sales field should support multiple employees (not only one)
+
+Current issue: Sales shows one person only.
+
+Required change:
+Replace single salesOwnerId with:
+✅ salesOwners[] (array of employee IDs)
+
+Use cases:
+
+One client can be acquired by 1 sales person (most common)
+
+Or acquired by 2+ people (example: Ahmed + Sara from same office)
+
+UI:
+
+Show “Sales:” with chips:
+
+“Ahmed (Sales Manager)”
+
+“Sara (Sales Rep)”
+
+Add “+ Add” option to assign more
+
+2) Assigned/Responsible staff should also support multiple employees
+
+Replace single assignedManagerId with:
+✅ assignedStaff[] (array of employee IDs)
+
+Use cases:
+
+One project can be handled by multiple team members
+
+Example: Ahmed (Designer) + Alaa (Developer)
+
+UI:
+
+Show “Assigned:” with chips:
+
+“Ahmed (Designer)”
+
+“Alaa (Developer)”
+
+3) Show employee “Role/Job Title” next to the name (Mandatory)
+
+Each employee record must include:
+
+Full name (Arabic + English optional)
+
+✅ Job title / Role (Arabic + English optional)
+
+Examples:
+
+Designer
+
+Media Buyer
+
+Account Manager
+
+Developer
+
+Sales Rep
+
+When rendering chips, show:
+Name + (Role)
+
+Example:
+
+Ahmed (Designer)
+
+Sara (Sales)
+
+4) Click on employee name opens employee profile (Details)
+
+Requirement:
+Whenever I click on an employee chip/name anywhere (clients/services/leads):
+
+Open a side panel (drawer) OR a modal OR navigate to Employees page with employee details.
+
+Employee profile should show:
+
+Name
+
+Role/Job title
+
+Email
+
+Phone
+
+Status (Active/Inactive)
+
+Joined date (optional)
+
+Assigned clients count
+
+Assigned services count
+
+Leads count (if sales)
+
+Revenue attributed (if sales) (optional later)
+
+✅ This should be the same data shown in Employees module (single source of truth).
+
+5) Clients page should store assignment per “client” and per “service”
+
+Important: we need assignments on two levels:
+
+A) Client level
+
+Sales owners for the client (salesOwners[])
+
+Account/team owners (assignedStaff[])
+
+B) Service level (inside client)
+
+Each service item can also have:
+
+serviceAssignees[] (multi)
+So a client may have 2 services with different team members.
+
+UI:
+
+On the service row, show assigned chips too.
+
+6) Update Add/Edit Client and Add/Edit Service Forms
+
+Confirmed client form:
+
+Sales owners: multi-select employees
+
+Assigned staff: multi-select employees
+
+Service form:
+
+Assignees: multi-select employees (default inherits from client assignedStaff)
+
+7) Acceptance Criteria
+
+This is complete only if:
+
+Sales can be 1+ employees (multi-select)
+
+Assigned can be 1+ employees (multi-select)
+
+Role/job title appears next to each employee name
+
+Clicking employee opens employee profile details (drawer/modal or route)
+
+Employees data is connected to Employees module (single source)

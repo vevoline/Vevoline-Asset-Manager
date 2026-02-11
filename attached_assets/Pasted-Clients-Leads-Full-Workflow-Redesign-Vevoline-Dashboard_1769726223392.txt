@@ -1,0 +1,224 @@
+Clients & Leads – Full Workflow Redesign (Vevoline Dashboard)
+Goal
+
+I want the Clients system to work like a real marketing agency CRM:
+
+Leads (potential clients) are separate from confirmed clients
+
+A confirmed client can buy multiple services
+
+Each service has its own timeline and completion status
+
+I can mark completed work and it should show in “Completed This Month”
+
+1) Separate “Leads” from “Confirmed Clients”
+
+Right now, “Add Client” mixes everything together. I want two clear sections:
+
+A) Leads (Potential Clients)
+
+This is for people who:
+
+Asked for pricing
+
+Are negotiating
+
+Haven’t paid yet / not confirmed
+
+Leads should have:
+
+Name, company, phone/email, country
+
+Pipeline stage: New / Contacted / Proposal Sent / Negotiation / Won / Lost
+
+Expected close date (optional)
+
+Estimated deal value (optional)
+
+Notes
+
+B) Confirmed Clients (Active / Real Clients)
+
+This is only for clients we are actually working with:
+
+Contract agreed / payment started
+
+Confirmed clients must support multiple purchased services.
+
+2) Confirmed Client = Company Buying Multiple Services
+
+A confirmed client is basically a company that can purchase more than one service (like subscriptions or projects), e.g.:
+
+Social Media package + Website + Logo + AI service
+
+So inside each confirmed client profile, there should be a section called:
+
+✅ Purchased Services / Projects
+
+Where I can add one or more “service items”.
+
+3) Service Item (Project) Structure
+
+Each service item (project) must include:
+
+Required Fields
+
+Service Type (dropdown):
+
+Social Media
+
+Website
+
+App
+
+AI
+
+Branding / Logo
+
+Custom
+
+Package name (optional) or custom service name
+
+Start date
+
+Due date (when we should finish)
+
+Price (optional) + Currency (TRY / USD / EUR / SAR)
+
+Assigned team member (optional)
+
+Status:
+
+In Progress
+
+Completed
+
+On Hold
+
+Important Behavior
+
+A client can have multiple service items at the same time
+
+Each service item has its own status and due date
+
+4) “Mark as Done” Button & Monthly Completion
+
+I need a simple workflow:
+
+Button
+
+On each service item, add:
+✅ Mark as Completed button
+
+When clicked
+
+The service status becomes Completed
+
+It automatically records:
+
+Completed date (today)
+
+It should appear in a section:
+
+📌 Completed This Month
+
+This can be:
+
+A small widget on the Clients page
+
+Or a tab inside the client profile
+
+Or a filter option: “Completed this month”
+
+5) UI Changes Required
+Clients Page should have tabs:
+
+Confirmed Clients
+
+Leads
+
+Each tab has:
+
+Add button:
+
+“+ Add Lead”
+
+“+ Add Confirmed Client”
+
+6) Add Confirmed Client Modal (New)
+
+When adding a confirmed client, the modal should include:
+
+Step 1: Client Basic Info
+
+Client name
+
+Company
+
+Email
+
+Phone/WhatsApp
+
+Country
+
+Step 2: Add First Service (required)
+
+Service type
+
+Service name / package
+
+Start date
+
+Due date
+
+Status (default = In Progress)
+
+(Optional) Price + Currency
+
+Then:
+
+After saving, I can add more services to the same client.
+
+7) Add a Test Client (Required)
+
+Please add 1 sample confirmed client so I can see how it looks:
+
+Test Client
+
+Company: “Test Client Company”
+
+Client Name: “Demo Client”
+
+Country: Saudi Arabia
+
+Services
+
+Social Media – In Progress – Due in 14 days
+
+Website – In Progress – Due in 30 days
+
+Logo – Completed – Completed date = this month
+
+So I can visually confirm:
+
+Multiple services display
+
+Completed this month works
+
+Mark as completed button works
+
+8) Acceptance Criteria
+
+This feature is complete only if:
+
+Leads are separated from confirmed clients
+
+Confirmed clients can have multiple service items
+
+Each service has due dates + status
+
+“Mark as completed” moves items to “Completed this month”
+
+We can add/edit services inside a client profile
+
+Works in Arabic RTL + English LTR

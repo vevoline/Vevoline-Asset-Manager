@@ -1,0 +1,149 @@
+Update Required: Remove Weekly Dues & Implement Proper Salary System
+1) Remove “Weekly Dues”
+
+Issue:
+The “Weekly Due / Due This Week” metric is not relevant for our business.
+
+Requirement:
+
+Completely remove Weekly Dues from:
+
+Employee profile
+
+Summary cards
+
+Any calculations related to employees
+
+We do NOT want weekly-based payments or reminders.
+
+2) Add Employee Salary System (Two Payment Types)
+
+We need a clear salary/payment structure for employees.
+
+Each employee must have Payment Type defined as one of the following:
+
+A) Monthly Salary Employee
+
+For employees working on a fixed monthly salary.
+
+Fields required:
+
+Salary Type: Monthly
+
+Salary Amount
+
+Currency (USD, TRY, EUR, SAR, etc.)
+
+Start Date
+
+Optional notes
+
+Behavior:
+
+Salary is fixed regardless of projects
+
+Appears in Finance → Expenses (Monthly)
+
+Shown in employee profile as:
+
+Monthly Salary: $X (Currency)
+
+B) Per-Project / Per-Task Employee
+
+For freelancers or project-based workers.
+
+Fields required:
+
+Salary Type: Per Project / Per Task
+
+Rate (number)
+
+Rate Type:
+
+Per Project
+
+Per Task
+
+Per Service
+
+Currency
+
+Optional notes
+
+Behavior:
+
+Payment is linked to:
+
+Services
+
+Projects
+
+Client assignments
+
+Total earnings calculated based on completed services
+
+Appears in Finance → Expenses only when work is completed
+
+3) Employee Profile Changes
+
+In Employee Profile page:
+
+Remove completely:
+
+Weekly due
+
+Due this week card
+
+Add instead:
+
+Salary Type badge (Monthly / Per Project)
+
+Salary details section:
+
+Monthly salary OR
+
+Rate per task/project
+
+Currency clearly shown
+
+4) Finance Integration (Important)
+
+Employee payments must reflect in Finance section:
+
+Monthly salary employees:
+
+Automatically added as monthly expense
+
+Project-based employees:
+
+Added as expense when service/project is marked “Completed”
+
+5) Summary Cards Update
+
+Replace current summary cards with:
+
+Active Services
+
+Assigned Clients
+
+Overdue Services
+
+Salary Type (Monthly / Project-based)
+
+No weekly logic anywhere.
+
+6) Acceptance Criteria
+
+This task is done only if:
+
+Weekly dues are fully removed
+
+Each employee has a clear salary type
+
+Salary supports multiple currencies
+
+Monthly salaries appear as recurring expenses
+
+Project-based payments are linked to completed work
+
+Employee profile reflects correct salary info

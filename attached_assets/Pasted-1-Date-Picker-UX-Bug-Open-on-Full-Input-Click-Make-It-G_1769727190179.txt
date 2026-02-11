@@ -1,0 +1,113 @@
+1) Date Picker UX Bug (Open on Full Input Click) + Make It Global
+Problem
+
+Currently, the date picker opens only when clicking the small calendar icon (highlighted in red).
+Clicking on the input field itself does not open the date picker, which is a bad UX.
+
+Required Fix
+
+For all date fields across the entire dashboard:
+
+Clicking anywhere on the input (the whole field) must open the date picker
+
+Not only the calendar icon
+
+Global Requirement
+
+This must be applied everywhere we use dates:
+
+Client service start date
+
+Due date / expiry date
+
+Invoice dates
+
+Goals month/year selectors (if relevant)
+
+Calendar event dates
+
+Any other date inputs
+
+Implementation Notes (UX)
+
+The calendar icon should remain clickable as well
+
+Input should have cursor pointer or normal text cursor (either is fine), but click should open picker
+
+The same date picker component should be reused everywhere for consistent behavior and styling
+
+✅ One shared “DatePicker component” used globally.
+
+2) Data Is Not Connected (Dashboard Widgets Not Updating)
+Problem
+
+The Home Dashboard still shows empty/static values.
+Data added in sections (Clients / Packages / Finance / Invoices / Goals) is NOT reflected on the Home dashboard widgets.
+
+Required Fix (Single Source of Truth)
+
+All modules must share one centralized data store:
+
+Clients
+
+Leads
+
+Client services (purchased services)
+
+Packages
+
+Invoices
+
+Finance (income/expenses)
+
+Goals
+
+Employees
+
+Calendar
+
+Expected Behavior
+
+When I add data in any section:
+
+It must instantly appear in:
+
+The Home dashboard widgets
+
+The relevant lists in each section
+
+Dropdowns (example: packages list should appear in “Add Client Service” package selector)
+
+Examples:
+
+Add Package → appears in Packages + appears in client service package dropdown + updates dashboard packages widget
+
+Add Confirmed Client + Service → updates client counts + active clients + upcoming deadlines
+
+Add invoice → updates invoice widgets (paid/unpaid/overdue)
+
+Add income/expense → updates balance and charts
+
+Must-Have
+
+Remove any hardcoded “demo numbers” and compute widgets from real stored data.
+
+✅ If this is frontend-only mock, use:
+
+React Query + Context store (or one global store)
+
+shared selectors/calculations for dashboard widgets
+
+Acceptance Criteria
+
+This task is complete only if:
+
+Date picker opens by clicking the full input field everywhere (global)
+
+All sections are connected to the Home dashboard:
+
+Adding data updates dashboard widgets immediately
+
+Dropdowns show the newly added items without refresh
+
+No static placeholders remain

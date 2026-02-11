@@ -1,0 +1,303 @@
+Thought for 26s
+
+Here’s the exact, detailed brief you can send to your Replit dev/AI to rebuild the Vevoline (Vevo) dashboard UI using the same design style/layout as the Behance reference — but with our own data, our modules, our branding colors, Arabic default, and multi-currency.
+
+Build the UI Like This Behance Dashboard (Same Layout/Style) — But With Vevoline Data & Branding
+Reference
+
+Use this Behance UI as the visual + layout reference (spacing, card style, charts layout, sidebar + top bar structure).
+
+DO NOT copy their numbers/content.
+
+Use our Vevoline (Vevo) data and modules.
+
+1) Overall Layout (Match the Reference)
+
+Implement the same structure shown in the reference dashboard:
+
+A) Left Sidebar
+
+Collapsed icon-only sidebar (like the reference) + expandable state
+
+Top: Vevo logo
+
+Menu items (Vevoline):
+
+Dashboard
+
+Goals
+
+Clients
+
+Packages
+
+Invoices
+
+Employees
+
+Calendar
+
+Finance
+
+Settings
+
+Activity Log
+
+B) Top Bar (Header)
+
+Global search input (center/left like reference)
+
+Right side icons:
+
+Notifications
+
+Language switcher
+
+Currency switcher
+
+Theme toggle (Light/Dark)
+
+User profile/avatar
+
+2) Visual Style Requirements (Vevoline Branding)
+
+Keep the UI style like the reference (clean SaaS cards, subtle shadows, rounded corners, spaced grid).
+But apply Vevoline brand colors (your purple + neutrals) instead of the reference colors.
+
+Dark Mode
+
+Must be redesigned to be modern and readable:
+
+No harsh pure-black
+
+Cards should be slightly lighter than background
+
+Text contrast must stay strong
+
+Icons/buttons must remain visible on hover
+
+3) Languages + Direction (Critical)
+
+Default language = Arabic (RTL)
+
+Second language = English (LTR)
+
+Switching language must:
+
+change text AND layout direction properly
+
+not break spacing/alignment
+
+No mixed language strings anywhere.
+
+4) Currency Support (Critical)
+
+Supported currencies:
+
+TRY / USD / EUR / SAR
+
+Rules:
+
+Currency switcher changes formatting across dashboard.
+
+Financial goals + invoices should store currency per item.
+
+Display format must follow selected currency.
+
+5) Page-by-Page UI (Match the Reference Layout, Use Our Data)
+Page: Dashboard (Home)
+
+Use the same “Overview” feel as the reference: top KPI row + main charts + supporting widgets.
+
+Top KPI Cards (4 cards like reference)
+
+Replace their KPIs with ours:
+
+Current Balance
+
+Total Income (This Month)
+
+Total Expenses (This Month)
+
+Net Profit (This Month)
+
+Each card shows:
+
+main value
+
+small trend vs last month (%)
+
+small note under it (optional)
+
+Main Big Chart (Like their Traffic line chart)
+
+Use a large line chart area for:
+
+Income vs Expenses over time (Monthly / Weekly toggle)
+or
+
+Net Profit trend
+
+Tabs (like reference: Daily/Weekly/Monthly):
+
+Weekly / Monthly / Quarterly
+
+Right Chart Widget (Like their donut chart)
+
+Use a donut/pie widget for:
+
+Revenue by Service Type:
+
+Social Media
+
+Websites
+
+Apps
+
+AI
+
+Logo
+
+Custom
+
+Bottom Widgets (3 sections like reference)
+
+Active Clients + Expiring Soon
+
+Invoices Summary
+
+Paid / Unpaid / Overdue
+
+Top Clients (by revenue) OR Team performance (optional)
+
+Page: Goals
+
+Use the same clean card grid style as reference, but for goals.
+
+Month/Year Selector
+
+Make it clean and minimal:
+
+Show one year (e.g. 2026) with a dropdown
+
+Months as a clean grid (Jan–Dec)
+
+Entire month button clickable (not icon-only)
+
+Goals Summary Cards (Row)
+
+Total Goals
+
+Achieved
+
+In Progress
+
+Completion %
+
+Goal Cards
+
+Each goal card shows:
+
+icon
+
+goal name
+
+progress bar
+
+current vs target
+
+status badge
+
+Add/Edit Goal Modal (Clean like reference)
+
+Goal Types (dropdown):
+
+Financial (Revenue)
+
+Clients
+
+Leads
+
+Projects
+
+Performance (%)
+
+Custom
+
+Dynamic fields:
+
+Financial → requires currency + amount
+
+Clients/Leads/Projects → numbers
+
+Performance → %
+
+Custom → flexible
+
+Icon picker:
+
+Optional
+
+Icons must be consistent style
+
+Only selected icon has brand highlight (no random purple defaults)
+
+✅ Important UI bug rule:
+
+Checkmark in dropdowns must never overlap text:
+
+LTR: checkmark on left
+
+RTL: checkmark on right
+
+6) Interaction + Hover Rules (Global)
+
+Fix hover visibility issues:
+
+Buttons/icons must NEVER become invisible on hover.
+
+If hover background becomes white → text/icon must switch to dark/brand-contrast.
+
+Apply globally to all buttons + icon buttons.
+
+7) Implementation Notes (So It Feels Like the Reference)
+
+To match the reference feel:
+
+Use consistent spacing (cards grid aligned)
+
+Soft shadows
+
+Rounded corners
+
+Subtle dividers
+
+Clear typography hierarchy:
+
+Page title
+
+Subtitle
+
+Section headings
+
+Card labels
+
+Keep UI minimal (avoid heavy borders)
+
+8) Deliverable Expectation
+
+Final dashboard should:
+
+Look very close to the reference UI style/layout
+
+Use Vevoline real modules + data
+
+Use Vevoline branding colors
+
+Arabic default with perfect RTL
+
+Multi-currency supported
+
+Dark mode redesigned and usable
+
+If you want, send me your Vevoline brand colors (hex codes) or a screenshot of your main website theme, and I’ll write them Design Tokens (Light/Dark) ready to paste into Tailwind/Shadcn.

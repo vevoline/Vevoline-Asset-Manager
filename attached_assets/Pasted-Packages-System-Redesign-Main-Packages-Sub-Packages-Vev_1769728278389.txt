@@ -1,0 +1,279 @@
+Packages System Redesign – Main Packages + Sub-Packages (Vevoline)
+Goal
+
+Redesign the Packages module to support:
+
+Main packages (categories)
+
+Sub-packages (tiers / plans)
+
+Detailed deliverables per package
+
+Reusable packages when adding clients
+
+Clear structure for Social Media, Websites, etc.
+
+1) Package Hierarchy (Very Important)
+A) Main Package (Category)
+
+This represents the service category, not what the client buys directly.
+
+Examples:
+
+Social Media
+
+Websites
+
+Branding / Logo
+
+AI Services
+
+Apps
+
+Custom Services
+
+Main packages:
+
+Are used for organization
+
+Do NOT have price directly
+
+Contain multiple sub-packages
+
+B) Sub-Package (What the Client Buys)
+
+This is the actual plan the client selects.
+
+Examples:
+
+Social Media (Main Package)
+
+Social Media – Silver
+
+Social Media – Gold
+
+Social Media – Platinum
+
+Websites (Main Package)
+
+Website – Custom Development
+
+Website – WordPress
+
+Website – Shopify
+
+Website – Salla Store
+
+Each sub-package:
+
+Has its own price, currency, billing type, and features
+
+2) Sub-Package Fields (Required)
+
+Each Sub-Package must include:
+
+Basic Info
+
+Sub-Package Name (e.g. “Social Media – Gold”)
+
+Parent Package (e.g. “Social Media”)
+
+Billing Type:
+
+Monthly
+
+One-time
+
+Price
+
+Currency (TRY / USD / EUR / SAR)
+
+Duration (e.g. 30 days, 1 month, 3 months)
+
+Deliverables (Very Important)
+
+Add a structured Deliverables / Included Items section.
+
+Examples for Social Media – Gold:
+
+Posts per month: 20
+
+Reels per month: 10
+
+Stories per month: 30
+
+Platforms included: Instagram / Facebook / TikTok
+
+Reports: Weekly
+
+Community management: Yes / No
+
+Examples for Website – WordPress:
+
+Pages included: 5
+
+CMS: WordPress
+
+Responsive design: Yes
+
+Admin dashboard: Yes
+
+Delivery time: 14 days
+
+These deliverables must be:
+
+Visible on the package card
+
+Auto-attached to the client service when selected
+
+3) Package Features vs Deliverables
+
+Split package details into two sections:
+
+A) Deliverables (Structured / Quantitative)
+
+Numbers
+
+Limits
+
+Clear items (posts, pages, reels, etc.)
+
+B) Features (Text / Qualitative)
+
+SEO optimized
+
+Professional design
+
+Easy management
+
+Free support
+
+4) Packages Page UI
+
+Show packages grouped like this:
+
+Layout
+
+Main Package title (e.g. “Social Media”)
+
+Under it: cards for each sub-package:
+
+Silver / Gold / Platinum
+
+Each card shows:
+
+Price + currency
+
+Billing type
+
+Key deliverables (icons + numbers)
+
+Status (Active / Inactive)
+
+5) Client Integration (Very Important)
+
+When adding a Confirmed Client Service:
+
+Step 1
+
+Select:
+
+Main Package (e.g. Social Media)
+
+Step 2
+
+Select:
+
+Sub-Package (e.g. Social Media – Gold)
+
+Auto-Fill
+
+Once selected, auto-fill:
+
+Price
+
+Currency
+
+Billing type
+
+Deliverables
+
+Duration
+
+Admin can:
+
+Edit price (optional)
+
+Adjust deliverables (optional, per client)
+
+6) Dashboard Integration
+
+On the Home Dashboard, show:
+
+Total main packages
+
+Total sub-packages
+
+Most used sub-packages
+
+Revenue by package category (optional)
+
+All values must be calculated from real package usage by clients.
+
+7) Add Test Packages (Mandatory)
+
+Create sample data:
+
+Social Media
+
+Silver:
+
+Monthly – 150 USD
+
+10 Posts / 5 Reels / 15 Stories
+
+Gold:
+
+Monthly – 300 USD
+
+20 Posts / 10 Reels / 30 Stories
+
+Websites
+
+WordPress:
+
+One-time – 600 USD
+
+5 pages
+
+Custom Development:
+
+One-time – 1200 USD
+
+Shopify:
+
+One-time – 800 USD
+
+Salla Store:
+
+One-time – 500 USD
+
+8) Acceptance Criteria
+
+This feature is complete only if:
+
+Packages support main + sub-package structure
+
+Sub-packages contain detailed deliverables
+
+Clients select sub-packages, not raw text
+
+Selecting a sub-package auto-fills service data
+
+Packages appear correctly in Dashboard & Clients
+
+Works in Arabic RTL + English LTR
+
+Short Prompt (Optional)
+
+Redesign the Packages module to support hierarchical packages (main category + sub-packages), detailed deliverables, multi-currency pricing, and seamless integration with confirmed clients. Ensure packages auto-fill service data and are reflected in the dashboard analytics.

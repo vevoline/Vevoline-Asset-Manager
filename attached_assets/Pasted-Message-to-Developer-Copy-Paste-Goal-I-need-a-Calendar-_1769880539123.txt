@@ -1,0 +1,293 @@
+Message to Developer (Copy/Paste)
+Goal
+
+I need a Calendar (Events) page that is not standalone. It must be auto-populated from real dashboard data and also allow manual events.
+It must be tightly integrated with Notifications so we can see upcoming deadlines, overdue items, payroll dates, and client package end dates.
+Single source of truth: all pages must use the same data (no duplicated or separate mock lists per page).
+
+1) Calendar page requirements (UI + Features)
+A) Views
+
+Monthly / Weekly / Agenda list
+
+Filter bar:
+
+By type: (Manual / Client / Work / Payroll / Finance)
+
+By status: (Upcoming / Today / Overdue / Completed)
+
+By client, employee, sales rep
+
+Search by keyword (client name, package name, employee)
+
+B) Event Card / Row shows
+
+Title
+
+Type badge (Payroll / Client package end / Delivery / Payment due / Manual)
+
+Date + time (optional time)
+
+Related entity chips:
+
+Client
+
+Service / Package
+
+Employee responsible
+
+Sales rep
+
+Status:
+
+Upcoming / Due Today / Overdue / Done
+
+Quick actions:
+
+Mark as Done
+
+Open related client/service/employee
+
+C) Add Event (Manual)
+
+Manual event form:
+
+Title (AR/EN optional)
+
+Date + time
+
+Type = Manual
+
+Notes
+
+Priority (Low/Medium/High)
+
+Reminder settings (ex: 1 day before, 3 days before)
+
+2) Auto-generated Events (IMPORTANT)
+
+Calendar must automatically create events from existing records:
+
+A) Client package end date → “Package Ending”
+
+If a client has a service with endDate:
+
+Create an event on endDate:
+
+Title: “Client package ending: {clientName}”
+
+Link to client + that service/package
+
+Status is:
+
+Upcoming if now < endDate
+
+Overdue if now > endDate and not completed
+
+Notification triggers:
+
+7 days before
+
+3 days before
+
+1 day before
+
+On due date
+
+B) Delivery / Work Tracking deadlines → “Delivery Due”
+
+For each client service (work tracking):
+
+Use a dueDate or compute from startDate + duration
+
+Event appears on due date
+
+If progress < 100% and dueDate passed → mark as Overdue
+
+Notification triggers:
+
+3 days before
+
+1 day before
+
+Overdue daily until resolved
+
+C) Payroll schedule → “Salary Due”
+
+For employees with salary type:
+
+Monthly salary:
+
+Configure default payroll day (e.g. 28th)
+
+Create recurring event each month
+
+Project/Per-service pay:
+
+Event generated when service is completed or invoice due
+
+Notifications:
+
+3 days before payroll date
+
+On payroll date
+
+Overdue if not paid
+
+D) Client payment due → “Client Payment Due”
+
+From finance module:
+
+Each client has monthly expected payment and start date
+
+Create monthly recurring “Payment Due” event
+
+If paidAmount < expected for that month → overdue
+
+Notifications:
+
+3 days before
+
+due date
+
+overdue
+
+✅ These auto events should NOT be hardcoded; they must be derived from the real stored data.
+
+3) Notifications System
+A) Notifications types
+
+PayrollDue
+
+ClientPaymentDue
+
+PackageEnding
+
+DeliveryDue
+
+OverdueDelivery
+
+ManualReminder
+
+B) Where notifications appear
+
+Top header bell icon with unread count
+
+Notifications dropdown:
+
+“Today”
+
+“Upcoming”
+
+“Overdue”
+
+Each notification:
+
+Title + short description
+
+Time label
+
+“Open” action navigates to the relevant page
+
+“Mark as read”
+
+“Snooze 1 day / 3 days”
+
+C) Notification rules engine
+
+Implement a function like:
+
+computeNotifications(now, data):
+
+Reads services, clients, employees, payments
+
+Generates a list of notifications based on due dates and rules above
+
+No separate “notifications data list” per page. It must be computed from the same DB/store.
+
+4) Data Model (minimum)
+Event model
+type CalendarEvent = {
+  id: string
+  source: "manual" | "system"
+  eventType: "manual" | "payroll" | "client_payment" | "package_end" | "delivery_due"
+  titleAr?: string
+  titleEn?: string
+  date: string // ISO
+  time?: string
+  status: "upcoming" | "today" | "overdue" | "done"
+  priority?: "low" | "medium" | "high"
+  related?: {
+    clientId?: string
+    serviceId?: string
+    employeeId?: string
+    salesId?: string
+  }
+  notes?: string
+  reminder?: {
+    daysBefore?: number[]
+  }
+  createdAt: string
+}
+
+Notification model
+type NotificationItem = {
+  id: string
+  type: string
+  title: string
+  message: string
+  date: string // when it should trigger
+  status: "unread" | "read"
+  severity: "info" | "warning" | "danger"
+  related?: { clientId?: string; serviceId?: string; employeeId?: string }
+}
+
+5) Critical: Pages must be linked to same data
+
+Currently each page seems to have different data / not synced.
+Fix:
+
+Use one global store/db layer for:
+
+clients
+
+services
+
+employees
+
+payments
+
+salaries
+
+events (manual)
+
+Calendar and Notifications must read from the same store and derived computed functions.
+
+6) Testing / Seed Data
+
+Add seed data so I can see it working:
+
+2 clients with services:
+
+One service ending in 7 days
+
+One overdue service
+
+2 employees:
+
+One monthly payroll due in 3 days
+
+1 client payment due next week
+Calendar should display these automatically and notifications should appear in bell.
+
+Acceptance criteria
+
+Calendar shows manual + system events
+
+Notifications show upcoming and overdue based on real data
+
+Clicking a notification navigates to the correct entity
+
+Marking “Done” updates status everywhere
+
+No duplicated mock data per page — all pages consistent

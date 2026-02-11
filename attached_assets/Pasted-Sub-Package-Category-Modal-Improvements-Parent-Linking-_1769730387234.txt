@@ -1,0 +1,110 @@
+Sub-Package / Category Modal Improvements (Parent Linking + Icons + Active Toggle)
+1) Link Sub-Package to a Main Package (Parent Selection)
+
+Requirement:
+When creating a Sub-Package (or Sub-Category), I must be able to select which Main Package it belongs to.
+
+Add a required field:
+✅ Parent Main Package (dropdown)
+
+Label (AR): الباقة الأساسية
+
+Label (EN): Main Package
+
+Options pulled from the existing main packages list
+
+This field should be required (cannot save without selecting parent)
+
+Behavior:
+
+Sub-packages must always belong to exactly 1 main package
+
+In the packages page, group sub-packages under their parent main package
+
+2) Icons Dropdown Must Show “Icon + Text”, Not Text Only
+
+Problem:
+The icons dropdown currently shows only text like: “Share (Social)” which looks like a word, not a visual icon.
+
+Required Fix:
+
+Icon picker/dropdown must show:
+
+✅ The actual icon preview (SVG / Lucide icon)
+
+✅ The icon name next to it
+
+Example item UI:
+
+[icon] “Share (Social)”
+
+[icon] “Globe (Website)”
+
+[icon] “Bot (AI)”
+
+Also show preview after selection:
+
+Display a small icon preview next to the dropdown field itself.
+
+3) Fix the “Active” Toggle UI (The circled switch looks wrong)
+
+Problem:
+The Active toggle switch style looks broken / not aligned with the design system.
+
+Required Fix:
+
+Use a proper shadcn/ui Switch component (or consistent design switch)
+
+Align the switch with label:
+
+AR: نشط
+
+EN: Active
+
+Make the switch width/height and knob correct
+
+Ensure it works perfectly in RTL and LTR
+
+4) Show “Inactive” Status on Cards/List Outside (Very Important)
+
+Requirement:
+If a package/category is set to inactive, it must be visible in the list/cards view.
+
+Behavior:
+
+If Active = false:
+
+Show a visible badge on the card:
+
+AR: غير نشط
+
+EN: Inactive
+
+Use a neutral color (gray) (not red)
+
+If Active = true:
+
+Show badge:
+
+AR: نشط
+
+EN: Active
+
+Use brand primary or green
+
+Rule:
+Inactive items should not appear in client selection dropdowns by default (unless we enable “show inactive” filter).
+
+Acceptance Criteria
+
+This task is complete only if:
+
+Sub-package can select a parent main package
+
+Icon selection shows icon preview + text
+
+Active toggle looks correct and consistent
+
+Inactive items show “غير نشط” label on cards/list
+
+Inactive items are excluded from client package selection

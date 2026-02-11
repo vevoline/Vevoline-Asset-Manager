@@ -1,0 +1,76 @@
+URGENT: Permissions + Client Login + Admin Account (Must be implemented now)
+
+Hi,
+You removed the employee permissions section (roles/permissions), and you still did NOT implement client login accounts. This is a critical priority and must be completed before any UI work.
+
+1) Admin Account (Owner) – MUST CREATE NOW
+- Create the first admin user (Owner/Admin) to access the dashboard:
+  Email: osaamaanwar00@gmail.com
+  Password: Osama@2910
+  Role: Admin (full permissions)
+- The dashboard MUST be private:
+  Any route (Dashboard/Goals/Clients/Packages/Invoices/Employees/etc.) must redirect to /login if not authenticated.
+
+2) Roles & Permissions – YOU REMOVED IT, ADD IT BACK
+We need a clear Roles/Permissions system again.
+
+Required roles:
+- Admin (full access)
+- Sales
+- Execution (Design/Video/Developer/AI)
+- Finance (optional)
+- Viewer (read-only)
+
+Permissions (examples):
+- Can view/edit Clients
+- Can view/edit Leads (Potential Clients)
+- Can create/edit Packages
+- Can create/edit Invoices
+- Can view/edit Goals
+- Can view Finance / hide finance
+- Can assign employees to services
+- Can edit Work Tracking deliverables
+- Can archive/restore clients
+
+Implementation notes:
+- Store role and permissions per user.
+- Hide menu items + block routes if user lacks permission (not just hide UI).
+- In Add Employee form, add: Role dropdown + Permissions checklist.
+
+3) Client Accounts (Client Portal) – I asked 1000 times, MUST DO NOW
+We need a separate login for CLIENTS so the client can enter and track their work + invoices.
+
+Client Portal rules:
+- Client can log in using email/password (or username/password).
+- Client should ONLY see:
+  a) Their own services/work tracking progress
+  b) Their invoices (view/download)
+  c) Their timeline (start/end dates)
+- Client must NOT see:
+  other clients, employees, company finance, packages admin pages, internal goals, etc.
+
+Client credentials creation:
+- When Admin creates a CONFIRMED client, there must be a toggle:
+  [Create Client Account]
+- Admin can set:
+  - Client email (login)
+  - Client password (or auto-generate and send invite link)
+- After creating a client account, send an email invitation from:
+  vevoline00@gmail.com
+  with a “Set Password” or “Login credentials” message.
+
+4) Separate portals / routes
+- Staff dashboard: /app/*
+- Client portal: /client/*
+- Both must require authentication.
+- Different layouts/menus: client should not see staff menu.
+
+5) Acceptance Criteria (must pass)
+- If I open any dashboard link while logged out → I see login page.
+- I can login with the admin account above.
+- I can add an employee with role/permissions.
+- Employee cannot access unauthorized pages (route blocking).
+- I can create a confirmed client + create client login.
+- Client can login and only sees their own data.
+
+This is the top priority. Please implement these first and add test users + one test client account to verify everything works.

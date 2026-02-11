@@ -1,0 +1,161 @@
+STOP. The “Client Tracking” page is implemented WRONG.
+
+It is not a generic “services list”.
+Client Tracking MUST be a “Client-centric Deliverables Tracker”.
+
+Key Problems:
+1) Tracking cards are not grouped by CLIENT.
+2) No deliverables details (posts/reels/stories etc.) per package.
+3) If a client buys 2 packages (e.g., Gold Social + Logo), they must appear under the SAME client, stacked, with separate progress.
+4) When I click “Completed”, it DOES NOT update the Clients page status to “Finished”.
+
+A) REQUIRED PAGE STRUCTURE (Client-Centric)
+Client Tracking page must be grouped like this:
+
+[Client Card / Accordion]
+- Client Name + Company + Country + Sales Owner + Execution Team
+- Summary: Total active packages, overdue packages, next deadline
+- Under the client: a list of purchased packages (services) as “Package Cards”
+  Each package card has:
+  - Package Name (Main Category + Sub Package)
+  - Start Date / End Date / Days Remaining
+  - Status: In Progress / Delayed / Completed
+  - Deliverables list (editable progress)
+  - Button: “Mark Package Completed”
+  - Notes / blockers (optional)
+  - Completion date (when completed)
+
+This is NOT optional. This is the design requirement.
+
+B) DELIVERABLES MUST BE DETAILED PER PACKAGE TYPE
+When creating a package in Clients page, we already know its deliverables template.
+Client Tracking must display the correct template automatically based on the package.
+
+Below are the deliverables templates you MUST implement:
+
+1) Social Media Packages (Silver / Gold / Platinum)
+Each social media package must track:
+- Posts (Images): done / total
+- Reels (Videos): done / total
+- Stories: done / total
+- Optional: Monthly report: done / total (0/1)
+- Optional: Ads campaigns: done / total (if included)
+- Platforms list (Instagram / TikTok / etc.) (read-only)
+
+Example:
+Gold Social:
+- Posts: 0/20
+- Reels: 0/10
+- Stories: 0/30
+- Report: 0/1
+These numbers must be editable from tracking page ONLY as “done count”.
+Total comes from package definition.
+
+2) Logo / Visual Identity Packages
+Track:
+- Concepts: done / total (e.g. 0/3)
+- Revisions: done / total (0/2)
+- Final files delivery: 0/1
+- Brand kit items: done / total (optional)
+Example:
+Logo Package:
+- Concepts 0/3
+- Revisions 0/2
+- Final files 0/1
+
+3) Website Packages (WordPress / Shopify / Custom / Salla Store)
+Track milestones (checkbox or done/total):
+- Requirements collected: 0/1
+- UI design approved: 0/1
+- Development: 0/1
+- Content upload: 0/1
+- QA testing: 0/1
+- Deployment/Launch: 0/1
+Optionally track:
+- Pages count: done / total (if you prefer)
+But milestone tracking is required.
+
+4) Mobile App Packages
+Track milestones:
+- Requirements: 0/1
+- UI/UX: 0/1
+- Backend/API: 0/1
+- Frontend (App): 0/1
+- Testing: 0/1
+- Store submission: 0/1
+- Launch: 0/1
+
+5) AI Services Packages
+Track milestones:
+- Discovery/Use case: 0/1
+- Data collection: 0/1
+- Model/Agent setup: 0/1
+- Integrations: 0/1
+- Testing: 0/1
+- Deployment: 0/1
+
+6) One-time services (like Ads Setup, Video Editing, etc.)
+Track:
+- Items delivered: done / total
+Or milestone:
+- Delivered: 0/1
+
+IMPORTANT:
+These deliverables templates MUST be linked to the package definition.
+When I define a package (e.g., Gold Social), I define totals (20 posts, 10 reels, 30 stories).
+Then in Tracking I only update the “done” numbers.
+
+C) MULTI-PACKAGE CLIENT (MANDATORY)
+If a client has 2 services:
+Example:
+Client: Mavera
+- Social Media Gold (progress with posts/reels/stories)
+- Logo (concepts/revisions/final files)
+They must appear under SAME client, one under another.
+I should instantly see what is finished and what is pending.
+
+D) COMPLETION MUST SYNC WITH CLIENTS PAGE (FIX THIS)
+When I click “Mark Package Completed” in Tracking:
+- The package status becomes Completed.
+- It moves to Completed Works tab.
+- In Clients page, this package under that client must show status = “Finished/Completed”.
+- Also the client overall status can be:
+  - Active (has active packages)
+  - Finished (all packages completed)
+  - Archived (manual archive after finished)
+So: package completion must update client completion automatically.
+
+E) COMPLETED WORKS SECTION (REQUIRED)
+Client Tracking needs two tabs:
+- Active Works
+- Completed Works
+Completed Works shows:
+- Client name
+- Package name
+- Completed date
+- Month of completion
+- Sales owner
+- Responsible team
+
+F) REMOVE WRONG UI ELEMENTS
+- Remove “Add Service” from Tracking page completely.
+Tracking must not create anything.
+All services/packages are created ONLY inside Clients page.
+
+G) Implementation logic (summary)
+- Data model must be:
+  Client -> PurchasedServices[]
+  PurchasedService has:
+  - serviceId, packageCategoryId, subPackageId
+  - deliverablesTemplateId
+  - deliverablesTotals
+  - deliverablesDone
+  - status
+  - start/end dates
+  - salesOwnerId
+  - responsibleEmployeeIds[]
+- Tracking page reads from the same PurchasedServices list.
+- Clients page and Tracking page must show the same objects.
+No duplicate separate arrays.
+
+This must be fixed properly. Not a UI patch.

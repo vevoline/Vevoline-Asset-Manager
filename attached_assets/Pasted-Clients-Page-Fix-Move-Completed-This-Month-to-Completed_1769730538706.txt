@@ -1,0 +1,135 @@
+Clients Page Fix: Move “Completed This Month” to “Completed (تم الانتهاء)” + Add Sales/Assigned Info
+1) Remove the current “Completed This Month” banner from the main clients list
+
+Problem:
+The green “Completed this month” banner appears inside the Confirmed Clients page, which is confusing and not the structure we want.
+
+Required Change:
+
+Do NOT show completed items as a separate banner on the Confirmed Clients page.
+
+Completed work must appear under a dedicated tab: ✅ Completed (تم الانتهاء)
+
+2) Completed Tab (تم الانتهاء) must contain finished clients/services
+
+Add a third tab on Clients page:
+
+Confirmed Clients (العملاء المؤكدين)
+
+Leads (العملاء المحتملين)
+
+✅ Completed (تم الانتهاء)
+
+Behavior:
+
+If a client has all services completed (or manually marked completed), the client should appear in Completed tab.
+
+Completed clients should NOT be mixed with active confirmed clients.
+
+Inside Completed tab show:
+
+Client name + company
+
+Country
+
+Services completed summary:
+
+package name(s)
+
+start date
+
+end date (completion date)
+
+month/year (example: Jan 2026)
+
+Who brought the client (Sales)
+
+Who handled delivery (Assigned / Account Manager)
+
+3) Show “Sales Owner” and “Assigned Staff” in Client Cards (Confirmed + Completed)
+
+Requirement:
+In the client card/list view, display two people:
+
+✅ Sales Owner (Who brought the client)
+
+Field name: salesOwnerId
+
+Shows the employee responsible for acquiring the client
+
+✅ Assigned / Account Manager (Who is working on it)
+
+Field name: assignedManagerId
+
+Shows the main employee handling the client execution
+
+UI Placement Suggestion:
+Under phone/email row or next to company badge, show small chips like:
+
+“Sales: Ahmed”
+
+“Assigned: Mustafa”
+
+4) Update Add Confirmed Client Modal to include these fields
+
+When adding a confirmed client, include:
+
+Sales Owner (required dropdown from employees)
+
+Assigned Manager (optional dropdown from employees)
+
+If no employees exist:
+
+allow free text fallback (temporary)
+
+5) Create a Test Client (Mandatory – to review the UI)
+
+Please add one sample confirmed client so we can see exactly how it will look.
+
+Test Confirmed Client:
+
+Company: “Al-Sharq Restaurant”
+
+Country: Saudi Arabia
+
+Sales Owner: “Ahmed (Sales)”
+
+Assigned Manager: “Mustafa (Account)”
+
+Services (2 items):
+
+Social Media – Gold (Monthly)
+
+Start: 2026-01-01
+
+Due: 2026-01-31
+
+Status: Completed
+
+Completion date: 2026-01-25
+
+Logo / Branding (One-time)
+
+Start: 2026-01-05
+
+Due: 2026-01-10
+
+Status: Completed
+
+Completion date: 2026-01-10
+
+✅ This client should appear ONLY in Completed (تم الانتهاء) tab.
+
+6) Acceptance Criteria
+
+This task is complete only if:
+
+The “Completed this month” banner is removed from Confirmed clients page
+
+Completed clients appear under “Completed (تم الانتهاء)” tab
+
+Client cards show “Sales Owner” and “Assigned Manager”
+
+Test client exists and appears correctly in Completed tab
+
+Works correctly in Arabic RTL + English LTR

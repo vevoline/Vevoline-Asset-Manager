@@ -1,0 +1,306 @@
+// src/pages/ClientsPage.tsx
+import React, { useMemo, useState } from "react";
+import { useAppStore } from "../store/appStore";
+import type { Client, ClientStatus } from "../types/client";
+
+function contains(hay: string | undefined, q: string) {
+  return (hay ?? "").toLowerCase().includes(q.toLowerCase());
+}
+
+function clientOverallStatus(client: Client): ClientStatus {
+  // لو كل الخدمات Completed => Finished
+  const hasServices = client.services.length > 0;
+  const allCompleted = hasServices && client.services.every(s => s.status === "completed");
+  if (client.status === "archived") return "archived";
+  if (allCompleted) return "finished";
+  return client.status;
+}
+
+export default function ClientsPage() {
+  const { clients, updateClient, updateService } = useAppStore();
+
+  const [tab, setTab] = useState<"confirmed" | "leads" | "finished" | "archived">("confirmed");
+  const [q, setQ] = useState("");
+  const [country, setCountry] = useState<string>("all");
+
+  const view = useMemo(() => {
+    const norm = clients.map(c => ({ ...c, status: clientOverallStatus(c) }));
+    return norm
+      .filter(c => {
+        if (tab === "confirmed") return c.kind === "confirmed" && c.status !== "finished" && c.status !== "archived";
+        if (tab === "leads") return c.kind === "lead";
+        if (tab === "finished") return c.status === "finished";
+        return c.status === "archived";
+      })
+      .filter(c => {
+        if (!q) return true;
+        return (
+          contains(c.name, q) ||
+          contains(c.company, q) ||
+          contains(c.email, q) ||
+          contains(c.phone, q)
+        );
+      })
+      .filter(c => (country === "all" ? true : (c.country ?? "").toLowerCase() === country.toLowerCase()));
+  }, [clients, tab, q, country]);
+
+  return (
+    <div className="p-6 space-y-4">
+      {/* Header */}
+      <div className="flex items-center justify-between gap-3">
+        <div>
+          <h1 className="text-2xl font-semibold">العملاء</h1>
+          <p className="text-sm text-muted-foreground">إدارة العملاء المحتملين والمؤكدين والخدمات</p>
+        </div>
+
+        <div className="flex items-center gap-2">
+          {/* TODO: Add Client modal button */}
+          <button className="px-4 py-2 rounded-md bg-primary text-primary-foreground">
+            + إضافة عميل
+          </button>
+        </div>
+      </div>
+
+      {/* Tabs */}
+      <div className="flex flex-wrap gap-2">
+        <TabBtn active={tab === "confirmed"} onClick={() => setTab("confirmed")}>العملاء المؤكدين</TabBtn>
+        <TabBtn active={tab === "leads"} onClick={() => setTab("leads")}>العملاء المحتملين</TabBtn>
+        <TabBtn active={tab === "finished"} onClick={() => setTab("finished")}>تم الانتهاء</TabBtn>
+        <TabBtn active={tab === "archived"} onClick={() => setTab("archived")}>مؤرشف</TabBtn>
+      </div>
+
+      {/* Filters */}
+      <div className="flex flex-wrap items-center gap-2">
+        <input
+          value={q}
+          onChange={(e) => setQ(e.target.value)}
+          placeholder="بحث بالاسم/الشركة/الايميل..."
+          className="w-[360px] max-w-full px-3 py-2 border rounded-md bg-background"
+        />
+        <select
+          value={country}
+          onChange={(e) => setCountry(e.target.value)}
+          className="px-3 py-2 border rounded-md bg-background"
+        >
+          <option value="all">كل الدول</option>
+          <option value="Saudi">السعودية</option>
+          <option value="Turkey">تركيا</option>
+          <option value="UAE">الإمارات</option>
+        </select>
+      </div>
+
+      {/* List */}
+      <div className="space-y-3">
+        {view.length === 0 ? (
+          <EmptyState tab={tab} />
+        ) : (
+          view.map((client) => (
+            <div key={client.id} className="border rounded-xl p-4 bg-card">
+              <div className="flex items-start justify-between gap-3">
+                <div>
+                  <div className="flex items-center gap-2">
+                    <h3 className="text-lg font-semibold">{client.name}</h3>
+                    {client.company && <span className="text-sm text-muted-foreground">{client.company}</span>}
+                    <StatusPill status={client.status} kind={client.kind} />
+                  </div>
+
+                  <div className="text-sm text-muted-foreground mt-1 space-x-3 rtl:space-x-reverse">
+                    {client.email && <span>✉ {client.email}</span>}
+                    {client.phone && <span>☎ {client.phone}</span>}
+                    {client.country && <span>🌍 {client.country}</span>}
+                  </div>
+
+                  {/* Sales owner + Account manager */}
+                  <div className="text-sm mt-2 flex flex-wrap gap-2">
+                    {client.salesOwnerId && <Chip label={`المبيعات: ${client.salesOwnerId}`} />}
+                    {client.accountManagerId && <Chip label={`المسؤول: ${client.accountManagerId}`} />}
+                  </div>
+                </div>
+
+                <div className="flex items-center gap-2">
+                  {client.status !== "archived" && client.status === "finished" && (
+                    <button
+                      className="px-3 py-2 border rounded-md"
+                      onClick={() => updateClient(client.id, { status: "archived" })}
+                    >
+                      أرشفة
+                    </button>
+                  )}
+                  {client.status !== "finished" && client.kind === "confirmed" && (
+                    <button
+                      className="px-3 py-2 border rounded-md"
+                      onClick={() => updateClient(client.id, { kind: "lead", stage: "negotiation" })}
+                    >
+                      تحويل لمحتمل
+                    </button>
+                  )}
+                  {client.kind === "lead" && (
+                    <button
+                      className="px-3 py-2 border rounded-md"
+                      onClick={() => updateClient(client.id, { kind: "confirmed", status: "active" })}
+                    >
+                      تحويل لمؤكد
+                    </button>
+                  )}
+                </div>
+              </div>
+
+              {/* Services under client (STACKED) */}
+              <div className="mt-4 space-y-2">
+                <div className="flex items-center justify-between">
+                  <div className="text-sm font-medium">الخدمات/الباقات</div>
+                  <button className="text-sm px-3 py-1.5 rounded-md bg-secondary">+ إضافة خدمة</button>
+                </div>
+
+                {client.services.length === 0 ? (
+                  <div className="text-sm text-muted-foreground border rounded-lg p-3">
+                    لا توجد خدمات لهذا العميل بعد.
+                  </div>
+                ) : (
+                  client.services.map((s) => (
+                    <div key={s.id} className="border rounded-lg p-3">
+                      <div className="flex items-start justify-between gap-2">
+                        <div>
+                          <div className="font-semibold">
+                            {s.mainCategory} — {s.subPackage}
+                          </div>
+                          <div className="text-sm text-muted-foreground">
+                            {s.startDate} → {s.endDate} • {s.price} {s.currency}
+                          </div>
+                        </div>
+
+                        <div className="flex items-center gap-2">
+                          <ServicePill status={s.status} />
+                          {s.status !== "completed" && (
+                            <button
+                              className="px-3 py-1.5 rounded-md bg-primary text-primary-foreground"
+                              onClick={() => {
+                                updateService(client.id, s.id, { status: "completed", completedAt: new Date().toISOString().slice(0,10) });
+                              }}
+                            >
+                              اكتمل
+                            </button>
+                          )}
+                        </div>
+                      </div>
+
+                      {/* Deliverables Preview */}
+                      <div className="mt-3">
+                        <DeliverablesView deliverables={s.deliverables} />
+                      </div>
+                    </div>
+                  ))
+                )}
+              </div>
+            </div>
+          ))
+        )}
+      </div>
+    </div>
+  );
+}
+
+function TabBtn({ active, onClick, children }: any) {
+  return (
+    <button
+      onClick={onClick}
+      className={[
+        "px-3 py-2 rounded-md border text-sm",
+        active ? "bg-primary text-primary-foreground border-primary" : "bg-background",
+      ].join(" ")}
+    >
+      {children}
+    </button>
+  );
+}
+
+function StatusPill({ status, kind }: { status: string; kind: string }) {
+  const label =
+    kind === "lead" ? "محتمل" :
+    status === "finished" ? "تم الانتهاء" :
+    status === "archived" ? "مؤرشف" :
+    "نشط";
+  return <span className="text-xs px-2 py-1 rounded-full bg-secondary">{label}</span>;
+}
+
+function ServicePill({ status }: { status: string }) {
+  const label = status === "completed" ? "مكتمل" : status === "delayed" ? "متأخر" : "قيد التنفيذ";
+  return <span className="text-xs px-2 py-1 rounded-full bg-secondary">{label}</span>;
+}
+
+function Chip({ label }: { label: string }) {
+  return <span className="text-xs px-2 py-1 rounded-full bg-secondary">{label}</span>;
+}
+
+function EmptyState({ tab }: { tab: string }) {
+  const map: any = {
+    confirmed: "لا يوجد عملاء مؤكدين بعد",
+    leads: "لا يوجد عملاء محتملين بعد",
+    finished: "لا يوجد عملاء تم الانتهاء منهم بعد",
+    archived: "لا يوجد عملاء مؤرشفين بعد",
+  };
+  return (
+    <div className="border rounded-xl p-10 text-center text-muted-foreground bg-card">
+      {map[tab] ?? "لا يوجد بيانات"}
+    </div>
+  );
+}
+
+function DeliverablesView({ deliverables }: any) {
+  if (!deliverables) return <div className="text-sm text-muted-foreground">لا يوجد تتبع تسليمات لهذه الخدمة.</div>;
+
+  if (deliverables.type === "social") {
+    return (
+      <div className="grid grid-cols-3 gap-2 text-sm">
+        <Box label="بوستات" value={`${deliverables.postsDone}/${deliverables.postsTotal}`} />
+        <Box label="ريلز" value={`${deliverables.reelsDone}/${deliverables.reelsTotal}`} />
+        <Box label="ستوري" value={`${deliverables.storiesDone}/${deliverables.storiesTotal}`} />
+      </div>
+    );
+  }
+
+  if (deliverables.type === "logo") {
+    return (
+      <div className="grid grid-cols-3 gap-2 text-sm">
+        <Box label="أفكار" value={`${deliverables.conceptsDone}/${deliverables.conceptsTotal}`} />
+        <Box label="تعديلات" value={`${deliverables.revisionsDone}/${deliverables.revisionsTotal}`} />
+        <Box label="تسليم نهائي" value={`${deliverables.finalFilesDone}/${deliverables.finalFilesTotal}`} />
+      </div>
+    );
+  }
+
+  if (deliverables.type === "website") {
+    const items = [
+      ["Requirements", deliverables.requirementsDone],
+      ["UI", deliverables.uiDone],
+      ["Dev", deliverables.devDone],
+      ["Content", deliverables.contentDone],
+      ["QA", deliverables.qaDone],
+      ["Launch", deliverables.launchDone],
+    ];
+    return (
+      <div className="flex flex-wrap gap-2 text-sm">
+        {items.map(([k, v]) => (
+          <span key={k as string} className="px-2 py-1 rounded-md border">
+            {k}: {v ? "✓" : "—"}
+          </span>
+        ))}
+      </div>
+    );
+  }
+
+  return (
+    <div className="grid grid-cols-1 gap-2 text-sm">
+      <Box label={deliverables.label ?? "عناصر"} value={`${deliverables.itemsDone}/${deliverables.itemsTotal}`} />
+    </div>
+  );
+}
+
+function Box({ label, value }: { label: string; value: string }) {
+  return (
+    <div className="border rounded-md p-2 bg-background">
+      <div className="text-muted-foreground text-xs">{label}</div>
+      <div className="font-semibold">{value}</div>
+    </div>
+  );
+}

@@ -1,0 +1,179 @@
+Packages: Fix Add/Edit Forms to Match Card Data (Deliverables + Icons + Bilingual)
+Problem
+
+In the Packages module, I can’t create a sub-package (e.g., “Social Media – Silver”) with the same exact data structure shown on the package cards.
+
+Current issues:
+
+I cannot add deliverables like:
+
+“10 designs / images”
+
+“5 reels”
+
+“15 stories”
+with icons per item, exactly like the cards.
+
+The description fields support Arabic only; I can’t enter English content.
+
+The “Add Package” form does not match what is displayed on the package cards, so I can’t reproduce the same format.
+
+Required Fix: Redesign Add/Edit Sub-Package Form
+1) Bilingual Fields Everywhere
+
+For every text field, add Arabic + English:
+
+Package name AR / EN
+
+Short description AR / EN
+
+Full description AR / EN
+
+Features AR / EN (if using)
+
+Deliverables labels AR / EN
+
+✅ UI should switch based on language, and display the correct version.
+
+2) Structured Deliverables Builder (Like the Card)
+
+Add a “Deliverables” section that lets me add multiple items dynamically.
+
+Each deliverable item must include:
+
+Label (Arabic)
+
+Label (English)
+
+Value (Number or Text)
+
+Examples: 10, 20, “All platforms”
+
+Unit (optional)
+
+Examples: posts/month, reels/month, stories/month
+
+Icon picker (required)
+
+Shows icon preview + name
+
+Sort order (optional)
+
+Active toggle (optional)
+
+Example deliverables for Social Media – Silver:
+
+✅ “Design Posts” / “تصميم بوستات” → 10 (icon: Image)
+
+✅ “Reels” / “ريلز” → 5 (icon: Video)
+
+✅ “Stories” / “ستوري” → 15 (icon: Circle / Story)
+
+✅ “Platforms” / “المنصات” → Instagram, Facebook (icon: Share/Globe)
+
+The card UI is already showing this style, so the form must allow creating it.
+
+3) “Platforms” Must Be a Multi-Select (Not Plain Text)
+
+Add field:
+
+Platforms (multi-select)
+
+Instagram, Facebook, TikTok, Snapchat, X, LinkedIn
+Store it and show it on the card.
+
+4) Features Section (Optional but Useful)
+
+Separate deliverables from “features”:
+
+Features list builder (Arabic/English)
+Examples:
+
+Weekly report
+
+Dedicated account manager
+
+Fast support
+
+5) Price & Currency
+
+For each sub-package:
+
+Price
+
+Currency (TRY / USD / EUR / SAR)
+
+Billing type (Monthly / One-time)
+
+Duration (30 days, 1 month, etc.)
+
+6) Parent Package Selection
+
+Sub-package must belong to:
+
+Main package category (Social Media / Websites / etc.)
+Required dropdown.
+
+7) Add Template Buttons (So I can reproduce packages faster)
+
+Add quick templates inside the form:
+
+Buttons:
+
+“Social Media Template”
+
+“Website Template”
+
+“Branding Template”
+
+When clicked, it pre-fills typical deliverables fields so I only edit numbers.
+
+Must Provide Test Data After Fix (Important)
+
+After implementing, create these sub-packages under Social Media:
+
+Social Media – Silver
+
+Monthly 150 USD
+
+Deliverables:
+
+Posts: 10
+
+Reels: 5
+
+Stories: 15
+
+Platforms: Instagram + Facebook
+
+Social Media – Gold
+
+Monthly 300 USD
+
+Deliverables:
+
+Posts: 20
+
+Reels: 10
+
+Stories: 30
+
+Platforms: Instagram + Facebook + TikTok
+
+And ensure:
+
+Arabic + English names and descriptions exist.
+
+Acceptance Criteria
+
+This is complete only if:
+
+I can add/edit a package and reproduce the exact card data structure
+
+Deliverables support icons + bilingual labels + values
+
+Description supports Arabic + English
+
+Platforms is multi-select
+
+Cards display correctly based on the chosen language

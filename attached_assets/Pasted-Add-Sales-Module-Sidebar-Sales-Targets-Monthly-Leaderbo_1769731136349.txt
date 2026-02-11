@@ -1,0 +1,212 @@
+Add “Sales” Module (Sidebar) + Sales Targets + Monthly Leaderboard (Vevoline)
+0) Sidebar Update
+
+Add a new menu item in the sidebar:
+✅ Sales (المبيعات)
+Icon: TrendingUp / BarChart (consistent with existing icons)
+
+This page is for sales employees performance tracking.
+
+1) Sales Data Sources (Important)
+
+Sales data must be calculated from real modules:
+
+A) Leads
+
+Each Lead must have:
+
+salesOwnerId (who is negotiating / handling this lead)
+
+Lead stage
+
+B) Confirmed Clients
+
+Each confirmed client must have:
+
+salesOwnerId (who brought the client)
+
+Creation date / confirmation date
+
+Services purchased with price + currency (or invoice later)
+
+C) Revenue
+
+Revenue for sales can be calculated from:
+
+Paid invoices (best)
+OR (temporary mock):
+
+Sum of service prices linked to confirmed clients in that month
+
+✅ The Sales module must be connected to existing Leads/Clients/Invoices and update automatically.
+
+2) Sales Page Main Layout
+
+Create a Sales dashboard with:
+
+Top Filters
+
+Month selector (default = current month)
+
+Year selector
+
+Currency view:
+
+TRY / USD / EUR / SAR
+
+Or “All” with conversion later (optional). For now: show by currency or show totals per currency.
+
+3) KPIs (This Month)
+
+Show cards at the top:
+
+Total Revenue (this month)
+
+New Confirmed Clients (this month)
+
+New Leads (this month)
+
+Conversion Rate = confirmed / leads (for selected month)
+
+4) Sales Employees Table + Ranking (Leaderboard)
+
+A table (or cards) listing each sales employee, sorted by performance.
+
+Columns required (for selected month):
+
+Employee name
+
+Target (clients target + revenue target) (editable)
+
+Confirmed clients this month
+
+Leads assigned this month (or active leads)
+
+Revenue this month
+
+Conversion rate
+
+Rank (1st, 2nd, 3rd…)
+
+Ranking Rules
+
+Rank employees by:
+
+Revenue (primary)
+
+Confirmed clients count (secondary)
+
+Conversion rate (tie breaker)
+
+Show a trophy icon for the winner:
+🏆 “Top Sales of the Month”
+
+5) Employee Sales Targets (Goals per employee)
+
+Add ability to set monthly targets per sales employee:
+
+Targets can include:
+
+Target Confirmed Clients (number)
+
+Target Leads (optional)
+
+Target Revenue (value + currency)
+
+This should be editable from:
+
+A “Set Targets” button
+OR
+
+Inline edit in the table (admin only)
+
+Targets must be stored per month/year:
+
+Example: Ahmed targets for Jan 2026 remain saved.
+
+6) Compare with Previous Month
+
+Add a section:
+📊 “Last Month vs This Month”
+
+For each employee show:
+
+Last month revenue + clients
+
+This month revenue + clients
+
+Growth % (up/down)
+
+Also show:
+
+Last month top 3 ranking
+
+This month top 3 ranking
+
+So we can see:
+
+Who was #1 last month and who is #1 now
+
+Who improved most
+
+7) Sales Employee Profile (Details Page)
+
+When clicking an employee row, open detail view:
+
+Show:
+
+Their leads list (with stages)
+
+Their confirmed clients list (this month)
+
+Revenue breakdown by client/service
+
+Progress bars toward targets
+
+8) Permissions
+
+Admin can set targets and edit sales owner fields
+
+Sales employees can view their own stats (optional later)
+
+9) Seed/Test Data (Mandatory)
+
+Add at least 3 sales employees and sample data so the page is not empty:
+
+Example:
+
+Ahmed (Sales)
+
+Sara (Sales)
+
+Mustafa (Sales)
+
+Create sample leads + confirmed clients linked to them for:
+
+Current month
+
+Previous month
+
+So we can verify ranking and comparison works.
+
+10) Acceptance Criteria
+
+This module is complete only if:
+
+“Sales” appears in sidebar and works
+
+Monthly leaderboard shows correct ranking
+
+Each employee shows:
+
+monthly confirmed clients
+
+monthly leads
+
+monthly revenue
+
+Targets per employee exist and are saved per month
+
+Comparison with last month works
+
+Data updates automatically when adding leads/clients/invoices

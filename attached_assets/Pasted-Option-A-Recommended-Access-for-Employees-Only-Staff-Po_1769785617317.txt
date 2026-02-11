@@ -1,0 +1,120 @@
+Option A (Recommended): Access for Employees Only (Staff Portal)
+Authentication & Access Control (Employees Only)
+
+We need a secure login system for the Vevoline dashboard.
+
+Access Rules
+
+The dashboard must be private. Nobody can access it without logging in.
+
+Login is by email + password.
+
+Any shared dashboard link must redirect to /login if not authenticated.
+
+After login, users can only see what their role/permissions allow.
+
+Admin Account
+
+Create the first admin user (Owner/Admin):
+
+Email: osaamaanwar00@gmail.com
+
+Password: Osama@2910
+
+Role: Admin (full access)
+
+Inviting Employees
+
+Admin adds employees from Employees page.
+
+Each employee must have:
+
+Full name (AR + EN)
+
+Work email (unique)
+
+Department (Sales / Execution / Tech / Design / Management)
+
+Role/Permissions
+
+When Admin adds an employee:
+
+System generates an invitation (secure token) and sends an email invitation
+
+Email sender should be: vevoline00@gmail.com
+
+Employee receives “Set your password” link (expires in 24–72 hours)
+
+After setting password, employee can login normally.
+
+Password Rules
+
+Minimum 8 characters
+
+Must include uppercase + lowercase + number + special character
+
+Support “Forgot Password” flow via email.
+
+Security
+
+Store passwords hashed (bcrypt/argon2).
+
+Use session/cookies or JWT.
+
+Logout button.
+
+Optional: 2FA later.
+
+Option B: Access for Employees + Clients (Client Portal)
+Two Portals
+
+We need 2 separate login types:
+
+Staff Dashboard (employees)
+
+Client Portal (clients)
+
+Client Portal
+
+Client can login with email/password to:
+
+View their services progress (Work Tracking)
+
+View invoices
+
+View deadlines and deliverables
+
+Client cannot see internal finance, employees, other clients, or sales data.
+
+Admin Account
+
+Same admin as above:
+
+osaamaanwar00@gmail.com / Osama@2910
+
+Client Invitations
+
+Admin can “Invite Client” from client details page.
+
+Client gets email from vevoline00@gmail.com with invite link to set password.
+
+Required Behavior (Both Options)
+
+Any dashboard route requires authentication.
+
+If user is not logged in → redirect to /login.
+
+Based on role → hide/disable unauthorized pages and actions.
+
+Email Notification Content (Example)
+
+Subject: You’re invited to Vevoline Dashboard
+Body:
+“You have been invited to access Vevoline dashboard. Click the link below to set your password and login.”
+
+Quick Question for Implementation (No need to ask me again)
+
+If you want the safe clean setup:
+✅ Option A employees فقط
+ولو عايز العملاء يشوفوا تتبع شغلهم وفواتيرهم:
+✅ Option B موظفين + عملاء

@@ -1,0 +1,233 @@
+1) مالية العملاء: عايز تفاصيل “المتبقّي من الباقة”
+
+إنت مش عايز بس “متوقع/مدفوع/مستحق” — عايز كمان تفاصيل تنفيذ الباقة (مثلاً الباقة الذهبية: بوست/ريل/ستوري… كم خلّصنا وكم باقي).
+
+✅ المطلوب
+
+في جدول “مالية العملاء” اضيف:
+
+عمود أو زر: “تفاصيل الخدمة” (Expand/Drawer)
+
+يظهر لكل عميل:
+
+الخدمات/الباقات اللي اشتراها (ممكن أكثر من واحدة)
+
+لكل خدمة: Deliverables + Progress
+
+مثال سوشيال جولد:
+
+Posts: 20 (Done: 12 / Remaining: 8)
+
+Reels: 10 (Done: 6 / Remaining: 4)
+
+Stories: 30 (Done: 15 / Remaining: 15)
+
+لو عنده “Logo” كخدمة إضافية:
+
+Logo: Done/Not done
+
+✅ الداتا لازم تبقى مرتبطة (Client Services Tracking)
+
+لازم يبقى في كيان اسمه مثلًا clientServices أو workTracking مربوط بـ:
+
+clientId
+
+packageId/serviceId
+
+deliverablesPlan (المفروض يتسلم)
+
+deliverablesDone (اللي اتعمل)
+
+مثال شكل الداتا
+type DeliverableKey = 'posts' | 'reels' | 'stories' | 'logo' | 'websitePages';
+
+type ClientService = {
+  id: string;
+  clientId: string;
+  packageId: string;
+  titleAr: string;
+  startDate: string;  // YYYY-MM-DD
+  endDate?: string;
+  billing: { type: 'monthly' | 'one_time'; amount: number; currency: 'USD'|'TRY'|'SAR'|'EGP' };
+  plan: Partial<Record<DeliverableKey, number>>; // المطلوب
+  done: Partial<Record<DeliverableKey, number>>; // المنجز
+  status: 'active' | 'completed' | 'paused';
+};
+
+2) لازم يكون في “اختيار الشهر” فوق كل المالية
+
+أنت قلت: لازم في أي تبويب داخل المالية (رواتب/إيرادات/مصروفات/مالية العملاء) يكون فيه اختيار شهر واضح.
+
+✅ المطلوب
+
+في أعلى صفحة /finance:
+
+Month Picker: (مثلاً يناير 2026)
+
+ويأثر على كل التابز.
+
+مثال State عام
+const [financeMonth, setFinanceMonth] = useState(() => format(new Date(), 'yyyy-MM'));
+
+
+واستخدمه في كل الحسابات:
+
+إيرادات هذا الشهر
+
+مصروفات هذا الشهر
+
+رواتب هذا الشهر
+
+مدفوعات العملاء هذا الشهر
+
+3) مشكلة: “لما أضيف إيرادات/مصروف ما بيظهر شيء”
+
+ده معناه واحد من دول:
+
+أنت بتعمل Add بس مش بتضيف للـ store الصحيح
+
+أو بتضيف بس الصفحة بتقرأ من Array ثاني
+
+أو Query مش بيتعمل invalidate/refetch
+
+أو بتفلتر بالشهر غلط (يعني بتخفيه)
+
+✅ حل سريع لازم يتطبق
+
+خلي كل الإضافة تروح لنفس Transactions store (Ledger واحد)
+
+وكل التابز تقرأ منه وتفلتر.
+
+نموذج Transaction واحد للجميع
+type Txn = {
+  id: string;
+  type: 'income' | 'expense' | 'payroll';
+  date: string; // YYYY-MM-DD
+  amount: number;
+  currency: 'USD'|'TRY'|'SAR'|'EGP';
+  clientId?: string;
+  employeeId?: string;
+  category?: string; // tools, ads, salary, ...
+  note?: string;
+};
+
+إضافة دخل/مصروف (مثال)
+function addTransaction(txn: Txn) {
+  setState(prev => ({
+    ...prev,
+    transactions: [txn, ...prev.transactions],
+  }));
+}
+
+فلترة الشهر الصحيحة
+const monthTxns = transactions.filter(t => t.date.startsWith(financeMonth));
+
+
+لازم يتأكد إن date بصيغة YYYY-MM-DD وإلا الـ startsWith مش هيشتغل.
+
+4) الرواتب: “عايز أختار الموظف + يظهر المتبقي” مش “ادفع الآن”
+
+أنت مش عايز زرار “ادفع الآن” كأنه Checkout…
+أنت عايز يظهر:
+
+Paid this month
+
+Remaining this month
+
+Total due this month
+
+وبالأساس الرواتب نوعين:
+
+Monthly salary
+
+Per-service / per-project rate (بالخدمة)
+
+✅ المطلوب في Payroll Tab
+
+Dropdown: اختار موظف
+
+يظهر Card:
+
+نوع الدفع: شهري / بالخدمة
+
+الراتب/الأجر + العملة
+
+المدفوع هذا الشهر
+
+المتبقي هذا الشهر
+
+لو بالخدمة: يجيب من الخدمات المرتبطة بالموظف ويحسب المستحق منها
+
+شكل employee لازم يحتوي نوع الدفع
+type Employee = {
+  id: string;
+  name: string;
+  role: 'sales'|'designer'|'dev'|'video'|'ai'|'manager';
+  payType: 'monthly' | 'per_service';
+  salary?: { amount: number; currency: Currency }; // لو شهري
+  rate?: { amount: number; currency: Currency };   // لو بالخدمة (لكل خدمة/مهمة)
+};
+
+حساب المتبقي (شهري)
+const paid = monthTxns
+  .filter(t => t.type === 'payroll' && t.employeeId === employeeId)
+  .reduce((s, t) => s + convertToDisplay(t.amount, t.currency), 0);
+
+const due = employee.salary ? convertToDisplay(employee.salary.amount, employee.salary.currency) : 0;
+
+const remaining = Math.max(due - paid, 0);
+
+
+الفكرة: “المتبقي” يتحسب تلقائيًا، مش زرار “ادفع الآن”.
+
+5) “مالية العملاء” لازم تبقى مرتبطة بالخدمات اللي في صفحة العملاء
+
+يعني:
+
+العميل في صفحة العملاء عنده خدمات (ClientServices)
+
+المالية تقرأ منها وتحسب المتوقّع
+
+والمدفوع تقرأه من transactions (income)
+
+والمستحق = المتوقع - المدفوع
+
+والمتأخر = لو تاريخ الاستحقاق عدى ولسه مستحق > 0
+
+✅ الحسابات في جدول مالية العملاء
+
+expectedMonthly: مجموع الخدمات الشهرية للعميل في الشهر ده
+
+paidMonthly: مجموع income المرتبط بالعميل في الشهر ده
+
+due: expected - paid
+
+status: متأخر لو due>0 && اليوم بعد dueDate
+
+6) لازم “تفاصيل الخدمة” تظهر في مالية العملاء فوق الجدول أو داخل صف العميل
+
+اقتراح UI سريع:
+
+كل عميل row فيه زر “عرض التفاصيل”
+
+يفتح Drawer فيه:
+
+قائمة خدمات العميل
+
+لكل خدمة: plan/done/remaining progress bars
+
+✅ رسالة قصيرة قوية تبعتها للمبرمج (انسخها كما هي)
+
+Please fix Finance page as follows (high priority):
+
+Add a global Month selector at the top of /finance (YYYY-MM) and filter ALL tabs by it.
+
+Create ONE unified transactions ledger (income/expense/payroll). Add income/expense must push to this ledger; tabs must read from it.
+
+Fix “Add income/expense not showing” by using the same ledger state + correct date format YYYY-MM-DD + filter by startsWith(selectedMonth).
+
+Payroll tab: allow selecting an employee. Show Paid this month + Remaining this month based on employee payType (monthly/per_service). Remove “Pay now” wording; it should be “Remaining” not checkout.
+
+Client Finance tab: add “Service Details” per client (expand/drawer). Show packages/services progress (done vs remaining deliverables like posts/reels/stories/logo). Must be linked to the same Client Services data used in /clients page.
+
+If client has multiple services, show them under the same client.

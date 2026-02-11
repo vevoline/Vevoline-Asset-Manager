@@ -1,0 +1,265 @@
+Settings Page – Full Redesign & Functional Requirements (Vevoline Dashboard)
+Problem
+
+The current Settings page is too basic and does not provide real control over the dashboard or the business workflow.
+
+We need a powerful, business-focused Settings page that actually helps manage Vevoline operations.
+
+✅ New Settings Structure (Must Be Implemented)
+1️⃣ General Settings
+
+Purpose: Control the global behavior of the dashboard.
+
+Fields:
+
+Company Name (Vevoline)
+
+Company Logo (Upload / Replace)
+
+Default Language:
+
+Arabic (RTL) – default
+
+English (LTR)
+
+Default Currency:
+
+TRY / USD / EUR / SAR
+
+Date Format:
+
+DD/MM/YYYY
+
+MM/DD/YYYY
+
+Timezone
+
+2️⃣ Financial Settings
+
+Purpose: Control how money is handled across the system.
+
+Options:
+
+Default currency for new:
+
+Goals
+
+Invoices
+
+Enable / Disable multi-currency
+
+Default tax/VAT percentage (optional)
+
+Enable tax per invoice (toggle)
+
+Currency display format (symbol before/after amount)
+
+3️⃣ Goals Settings
+
+Purpose: Control how goals work globally.
+
+Options:
+
+Default goal types enabled:
+
+Financial
+
+Clients
+
+Leads
+
+Projects
+
+Performance
+
+Custom
+
+Default goal status when created:
+
+In Progress
+
+Draft
+
+Allow manual progress editing (toggle)
+
+Enable goal carry-over to next month (toggle)
+
+Default colors per goal type
+
+4️⃣ Clients Settings
+
+Purpose: Control client lifecycle.
+
+Options:
+
+Client statuses (editable list):
+
+Active
+
+On Hold
+
+Expired
+
+Default client status
+
+Enable client expiration reminders
+
+Reminder timing:
+
+3 days before
+
+7 days before
+
+Custom
+
+Allow multiple packages per client (toggle)
+
+5️⃣ Invoices Settings
+
+Purpose: Invoice behavior & formatting.
+
+Options:
+
+Invoice numbering format:
+
+INV-0001
+
+Year-based (INV-2026-001)
+
+Default due date (e.g. 7 / 14 / 30 days)
+
+Allow editing paid invoices (Admin only)
+
+Invoice footer notes (custom text)
+
+Enable PDF export (toggle)
+
+6️⃣ Team & Permissions Settings
+
+Purpose: Control access and roles.
+
+Options:
+
+Manage roles:
+
+Admin
+
+Manager
+
+Staff
+
+Define permissions per role:
+
+View finance
+
+Edit goals
+
+Create invoices
+
+Manage clients
+
+Default role for new employees
+
+Allow employee self-edit profile (toggle)
+
+7️⃣ Notifications Settings
+
+Purpose: Control alerts & reminders.
+
+Options:
+
+Enable / disable notifications for:
+
+Expiring clients
+
+Overdue invoices
+
+Goals behind schedule
+
+Notification delivery:
+
+In-app only
+
+(Future: email)
+
+Reminder frequency
+
+8️⃣ UI & Appearance Settings
+
+Purpose: Personalize the dashboard experience.
+
+Options:
+
+Theme:
+
+Light
+
+Dark
+
+System
+
+Sidebar mode:
+
+Expanded
+
+Collapsed
+
+Enable animations (toggle)
+
+Density:
+
+Comfortable
+
+Compact
+
+9️⃣ Data & Safety (Optional but Important)
+
+Purpose: Protect business data.
+
+Options:
+
+Export data:
+
+Goals
+
+Clients
+
+Invoices
+
+Reset demo data (if exists)
+
+Confirm actions (toggle for delete actions)
+
+🔧 UX Rules for Settings Page
+
+Settings grouped by sections (tabs or accordion)
+
+Clear section titles + short descriptions
+
+Changes saved instantly or with clear “Save” button
+
+Admin-only access to sensitive settings
+
+Works perfectly in:
+
+Arabic RTL
+
+English LTR
+
+Light & Dark mode
+
+✅ Acceptance Criteria
+
+Settings page is complete ONLY if:
+
+It controls real dashboard behavior
+
+Admin can configure business logic
+
+It affects goals, invoices, clients, UI, and finance
+
+It no longer feels “empty” or “decorative”
+
+📌 Short Prompt (Copy-Paste to AI)
+
+Redesign the Settings page to include real business controls: general system settings, financial configuration, goals behavior, client lifecycle, invoice rules, team roles & permissions, notifications, and UI preferences. Ensure Arabic default (RTL), English secondary (LTR), multi-currency support, and a clean professional UX aligned with Vevoline branding.

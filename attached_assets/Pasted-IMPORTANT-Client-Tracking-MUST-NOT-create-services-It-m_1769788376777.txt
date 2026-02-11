@@ -1,0 +1,58 @@
+IMPORTANT: Client Tracking MUST NOT create services. It must auto-show services added under Clients.
+
+In the “Client Tracking / Work Tracking” page, I do NOT want an “Add Service” button or creating services from this page.
+
+What I want:
+1) Any service/package that I add inside the Clients page must automatically appear in Client Tracking.
+   - Client Tracking is NOT a place to add new services.
+   - It is a place to track delivery progress (deliverables) for existing client services.
+
+2) Client Tracking must show MORE DETAILS than Clients page:
+   For each client service, show:
+   - Client name + country
+   - Service / Package name (Main + Sub package)
+   - Start date, End date, Days remaining
+   - Status: In Progress / Delayed / Completed
+   - Responsible employee(s) (who is working on it)
+   - Sales employee (who brought the client)
+   - Deliverables progress (based on package type), for example:
+     * Social Media packages:
+       - Posts: done / total
+       - Reels: done / total
+       - Stories: done / total
+     * Logo/Branding:
+       - Concepts: done / total
+       - Revisions: done / total
+       - Final files: done / total
+     * Website:
+       - Pages: done / total OR milestones (Design, Development, QA, Launch)
+     * AI services:
+       - Setup, Training, Deployment milestones
+   These deliverables must be editable ONLY as progress numbers (done), NOT re-creating the service.
+
+3) When a client has multiple services (example: Gold Social + Logo),
+   Client Tracking must show BOTH services under the same client.
+   Each service has its own deliverables progress and its own completion.
+
+4) Completion workflow (must sync everywhere):
+   - When a service becomes completed (or I click “Mark Completed”):
+     a) It moves to “Completed Works” section inside Client Tracking
+     b) It also updates the Clients page (client/service status becomes Completed/Finished)
+     c) It updates the Main Dashboard counters (completed this month, active services, etc.)
+
+5) Add a dedicated section/tab in Client Tracking:
+   - Active Works (in progress / delayed)
+   - Completed Works (finished)
+   Completed Works must show:
+   - Completion date
+   - Which month it was completed
+   - What package/service it was
+   - Who was responsible + who was the sales employee
+
+6) Remove/Disable “Add Service” from Client Tracking page:
+   - Services must only be created inside Clients page.
+   - Client Tracking is only for tracking and progress updates.
+
+Please implement this now and connect everything to ONE shared data store:
+- Add/Edit client services in Clients page → automatically appears in Client Tracking
+- Update progress / mark completed in Client Tracking → instantly updates Clients + Dashboard

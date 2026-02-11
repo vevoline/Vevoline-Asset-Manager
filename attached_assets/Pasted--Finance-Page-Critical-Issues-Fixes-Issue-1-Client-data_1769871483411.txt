@@ -1,0 +1,208 @@
+🚨 Finance Page – Critical Issues & Fixes
+❌ Issue 1: Client data in Finance ≠ Client data in Clients page
+
+Problem:
+The companies shown in Finance → Client Finance are NOT using the same data source as Clients page.
+This causes:
+
+Missing client info
+
+Inconsistent names / services
+
+Wrong totals
+
+✅ Required Fix (Very Important)
+
+There must be ONE single source of truth for clients.
+
+✅ Correct Architecture
+
+clients → master data (name, country, services, start dates, packages, etc.)
+
+clientServices → what the client bought
+
+transactions → payments (income)
+
+Finance must NOT create or duplicate client data.
+
+✅ What Finance should do
+
+Finance should:
+
+Read clients from clients
+
+Calculate expected amounts from clientServices
+
+Calculate paid amounts from transactions
+
+✅ Example (Correct Way)
+// clients store
+type Client = {
+  id: string;
+  name: string;
+  country: string;
+};
+
+// services the client bought
+type ClientService = {
+  clientId: string;
+  monthlyAmount: number;
+  currency: Currency;
+};
+
+// payments
+type Transaction = {
+  type: 'income';
+  clientId: string;
+  amount: number;
+  currency: Currency;
+  date: string; // YYYY-MM-DD
+};
+
+// Finance calculation
+const expected = clientServices
+  .filter(s => s.clientId === client.id)
+  .reduce((sum, s) => sum + convert(s.amount, s.currency), 0);
+
+const paid = transactions
+  .filter(t => t.clientId === client.id && t.date.startsWith(selectedMonth))
+  .reduce((sum, t) => sum + convert(t.amount, t.currency), 0);
+
+
+👉 DO NOT store clients again inside Finance.
+
+❌ Issue 2: Changing month (Jan → Feb) shows no data
+
+Problem:
+When switching months, data disappears even though data exists.
+
+❌ Common Mistake
+
+Filtering by full date instead of month
+
+Or storing dates in different formats
+
+✅ Required Fix
+
+All dates must be saved as:
+
+YYYY-MM-DD
+
+✅ Correct Month Filtering
+const filteredTxns = transactions.filter(txn =>
+  txn.date.startsWith(selectedMonth) // selectedMonth = "2026-01"
+);
+
+✅ Month Selector State
+const [selectedMonth, setSelectedMonth] = useState('2026-01');
+
+✅ Why this works
+
+January → 2026-01
+
+February → 2026-02
+
+No extra parsing
+
+No bugs
+
+⚠️ If any date is stored like 01/01/2026 → THIS WILL BREAK FILTERING
+
+❌ Issue 3: Payroll (Salaries) data is broken
+❌ Problem A:
+
+When adding a salary:
+
+It does not appear in Payroll tab
+
+Nobody knows where it goes
+
+❌ Problem B:
+
+You cannot:
+
+Mark salary as partially paid
+
+See remaining salary
+
+Edit paid amount
+
+✅ Required Payroll System (Correct Logic)
+1️⃣ Salaries are NOT static numbers
+
+They are transactions.
+
+2️⃣ Payroll must read from the SAME transactions table
+✅ Correct Transaction Model
+type Transaction = {
+  id: string;
+  type: 'income' | 'expense' | 'payroll';
+  employeeId?: string;
+  amount: number;
+  currency: Currency;
+  date: string; // YYYY-MM-DD
+};
+
+✅ When adding a salary payment
+addTransaction({
+  type: 'payroll',
+  employeeId: selectedEmployeeId,
+  amount: paidAmount,
+  currency: 'USD',
+  date: today,
+});
+
+✅ Payroll Tab Calculation (Per Employee)
+const employeePayments = transactions.filter(t =>
+  t.type === 'payroll' &&
+  t.employeeId === employee.id &&
+  t.date.startsWith(selectedMonth)
+);
+
+const paid = employeePayments.reduce(
+  (sum, t) => sum + convert(t.amount, t.currency),
+  0
+);
+
+const due = employee.salary.amount;
+const remaining = due - paid;
+
+✅ UI Must Show
+
+For each employee:
+
+Salary: $X
+
+Paid this month: $Y
+
+Remaining: $Z
+
+❌ NO “Pay Now” button
+✔️ Just “Remaining salary”
+
+✋ Editing Salaries (Very Important)
+
+You must allow:
+
+Editing paid amount
+
+Adding multiple payments in same month
+
+Salary auto-calculates remaining
+
+💡 Salary = EXPECTED
+💡 Transactions = WHAT WAS PAID
+
+✅ Summary for the Developer (Send this)
+
+Fix Finance bugs immediately:
+
+Finance must read client data ONLY from clients + clientServices. Do NOT duplicate clients inside Finance.
+
+Fix month filtering using date.startsWith(selectedMonth) and enforce YYYY-MM-DD format everywhere.
+
+Payroll must use the same transactions table with type: 'payroll'.
+
+Salaries are calculated, not static. Show paid vs remaining per employee per month.
+
+Allow partial salary payments and editing.

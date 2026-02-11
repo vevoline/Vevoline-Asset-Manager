@@ -1,0 +1,190 @@
+Global Requirement: Real Connected Data Across All Sections + Dashboard Sync
+Goal
+
+The dashboard (Home / “لوحة التحكم”) must not show static or fake data.
+All numbers, charts, and widgets on the Home dashboard must be generated from the real data stored in each section (Clients, Packages, Invoices, Finance, Goals, Employees, Calendar).
+
+Every section must be connected to the Home dashboard, and changes should reflect immediately.
+
+1) Single Source of Truth (Data Layer)
+
+All modules must share one unified data store / context:
+
+Clients
+
+Leads
+
+Packages
+
+Client Services (purchased services per client)
+
+Invoices
+
+Finance (Income/Expense)
+
+Goals
+
+Employees
+
+Calendar events
+
+Rule:
+If I add/edit/delete something in any module → Home dashboard updates automatically.
+
+2) Dashboard Widgets Must Be Real (Not Demo)
+
+Home dashboard must pull its values from real modules. For example:
+
+A) Clients Widgets (Real-time)
+
+Total Clients (confirmed clients)
+
+Active Clients (clients with at least one “In Progress” service)
+
+Leads Count (potential clients)
+
+Expiring Soon (clients/services ending in next X days)
+
+Completed This Month (services completed in current month)
+
+B) Packages Widgets (Real-time)
+
+Total Packages
+
+Active Packages
+
+Most used packages (selected most by clients)
+
+Quick add package button
+
+C) Finance Widgets (Real-time)
+
+Current Balance
+
+Total Income (this month)
+
+Total Expenses (this month)
+
+Net Profit (this month)
+
+Income vs Expenses chart (monthly/weekly)
+
+D) Invoices Widgets (Real-time)
+
+Total invoices (this month)
+
+Paid / Unpaid / Overdue
+
+Upcoming payments (next 7/14 days)
+
+E) Goals Widgets (Real-time)
+
+Total goals (current month)
+
+Achieved / In progress
+
+Completion rate %
+
+Goals behind schedule (optional)
+
+F) Employees Widgets (Real-time)
+
+Total employees
+
+Salary total (monthly)
+
+Tasks due this week (if tasks exist later)
+
+G) Calendar Widgets (Real-time)
+
+Today events
+
+Upcoming deadlines (services due dates)
+
+Invoice due dates (optional)
+
+3) Two-Way Linking (Dashboard ↔ Sections)
+
+Every dashboard widget should be clickable:
+
+Examples:
+
+Clicking “Active Clients” takes you to Clients page with filter = Active
+
+Clicking “Overdue Invoices” takes you to Invoices page with filter = Overdue
+
+Clicking “Expiring Soon” takes you to Clients/Services expiring list
+
+Clicking “Goals behind schedule” takes you to Goals page filtered
+
+4) Realistic Behavior When Adding Data
+
+When I add a new item in a section:
+
+Example: Add Package
+
+It should appear immediately in:
+
+Packages list
+
+Package dropdown when adding a client service
+
+Dashboard “Packages Overview” widget
+
+Example: Add Confirmed Client + Services
+
+It should update:
+
+Clients count
+
+Active clients
+
+Revenue projections (optional)
+
+“Upcoming deadlines” widget (due dates)
+
+Example: Create Invoice
+
+It updates:
+
+invoice widgets (paid/unpaid/overdue)
+
+finance if invoice is marked as paid (optional rule)
+
+5) Filters Must Be Consistent
+
+Statuses must be standardized and used everywhere.
+
+Examples:
+
+Client statuses: Lead / Negotiation / Active / Completed / Expired / Lost / On Hold
+
+Service status: In Progress / Completed / On Hold
+
+Invoice status: Draft / Sent / Paid / Overdue
+
+Dashboard values must use these statuses consistently.
+
+6) Technical Requirement (Mock Now, Real Later)
+
+Even if this is frontend-only mock now:
+
+Use a single global state store (React Query + Context)
+
+Ensure each module reads/writes to the same store
+
+Add seed data so dashboard shows meaningful numbers
+
+Later we can connect API/backend without changing UI logic.
+
+7) Acceptance Criteria
+
+This is complete only if:
+
+Home dashboard numbers are calculated from real module data
+
+Adding/editing data in any module instantly changes dashboard widgets
+
+Dashboard widgets link to their relevant section filters
+
+No hardcoded demo data remains

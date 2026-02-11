@@ -1,0 +1,16 @@
+ALTER TABLE "client_services" ALTER COLUMN "execution_employee_ids" DROP DEFAULT;
+ALTER TABLE "client_services" ALTER COLUMN "execution_employee_ids" TYPE jsonb USING to_jsonb("execution_employee_ids");
+ALTER TABLE "client_services" ALTER COLUMN "execution_employee_ids" SET DEFAULT '[]'::jsonb;
+ALTER TABLE "clients" ALTER COLUMN "sales_owners" DROP DEFAULT;
+ALTER TABLE "clients" ALTER COLUMN "sales_owners" TYPE jsonb USING to_jsonb("sales_owners");
+ALTER TABLE "clients" ALTER COLUMN "sales_owners" SET DEFAULT '[]'::jsonb;
+ALTER TABLE "clients" ALTER COLUMN "assigned_staff" DROP DEFAULT;
+ALTER TABLE "clients" ALTER COLUMN "assigned_staff" TYPE jsonb USING to_jsonb("assigned_staff");
+ALTER TABLE "clients" ALTER COLUMN "assigned_staff" SET DEFAULT '[]'::jsonb;
+ALTER TABLE "notifications" ALTER COLUMN "snoozed_until" TYPE timestamp USING "snoozed_until"::timestamp;
+ALTER TABLE "work_sessions" ALTER COLUMN "start_time" TYPE timestamp USING "start_time"::timestamp;
+ALTER TABLE "work_sessions" ALTER COLUMN "end_time" TYPE timestamp USING "end_time"::timestamp;
+ALTER TABLE "work_sessions" ALTER COLUMN "segments" DROP DEFAULT;
+ALTER TABLE "work_sessions" ALTER COLUMN "segments" TYPE jsonb USING "segments"::jsonb;
+ALTER TABLE "work_sessions" ALTER COLUMN "segments" SET DEFAULT '[]'::jsonb;
+ALTER TABLE "work_sessions" ALTER COLUMN "status" SET DEFAULT 'not_started';

@@ -1,0 +1,216 @@
+Clients Module – Status System & Smart Client Lifecycle (Vevoline)
+Goal
+
+Improve the Clients module so it reflects the real business lifecycle of a marketing agency, not just “client / not client”.
+
+1️⃣ Client Status System (Core Requirement)
+
+Add a Client Status field when creating or editing a client.
+
+Recommended Client Statuses
+
+Lead (Potential Client)
+
+Client is interested but no deal yet
+
+Example: contacted us, asking for prices
+
+Color: Gray / Light Blue
+
+Negotiation / Proposal Sent
+
+We sent an offer or proposal
+
+Waiting for approval or contract
+
+Color: Blue
+
+Active Client
+
+Contract signed
+
+Currently working with us
+
+Color: Green
+
+Project Completed
+
+Project finished successfully
+
+No active work right now
+
+Possible future upsell
+
+Color: Teal
+
+Expired / Contract Ended
+
+Contract ended
+
+No renewal yet
+
+Color: Orange
+
+Lost Client
+
+Client decided not to continue
+
+Deal lost or stopped
+
+Color: Red (only here)
+
+On Hold
+
+Temporarily paused
+
+Waiting for client decision
+
+Color: Yellow
+
+2️⃣ Client Status Usage (How It Helps)
+
+Filter clients by status
+
+Understand pipeline health
+
+Know:
+
+Who is close to signing
+
+Who needs follow-up
+
+Who finished work
+
+Helps sales + operations together
+
+3️⃣ Required Fields When Adding a Client
+Basic Info
+
+Client Name
+
+Company Name (optional)
+
+Email
+
+Phone / WhatsApp
+
+Country (important for analytics)
+
+Business Info
+
+Client Status (dropdown – from list above)
+
+Assigned Team Member
+
+Start Date
+
+End Date (optional)
+
+Notes
+
+4️⃣ Optional Smart Fields (Very Useful)
+Deal / Sales Info
+
+Estimated Deal Value (optional)
+
+Expected Close Date (for leads)
+
+Source:
+
+Instagram
+
+Referral
+
+Website
+
+Ads
+
+Other
+
+Services
+
+Services interested in:
+
+Social Media
+
+Website
+
+App
+
+AI
+
+Branding
+
+Package linked (if Active Client)
+
+5️⃣ Client Lifecycle Logic (Smart Behavior)
+Examples:
+
+If status = Lead:
+
+Show “Expected Close Date”
+
+Show “Deal Value”
+
+If status = Active Client:
+
+Enable packages
+
+Enable invoices
+
+Enable goals linkage
+
+If status = Project Completed:
+
+Disable new invoices by default
+
+Allow upsell reminders
+
+If status = Expired:
+
+Show renewal reminder option
+
+6️⃣ Visual UI Rules
+
+Status badge visible on:
+
+Client list
+
+Client details page
+
+Each status has:
+
+Unique color
+
+Clear label
+
+Red color used ONLY for Lost clients
+
+7️⃣ Empty State Improvement (Already Good – Small Enhancement)
+
+Current empty state is good 👍
+Enhance it by:
+
+Keeping “Add Client” button
+
+Optional short hint text:
+
+“Track leads, active clients, and completed projects in one place.”
+
+8️⃣ Acceptance Criteria
+
+This feature is complete only if:
+
+Client status is mandatory
+
+Statuses reflect real business stages
+
+Status affects UI behavior
+
+Filtering by status works
+
+Colors are consistent and meaningful
+
+📌 Short Prompt (Copy-Paste to AI)
+
+Enhance the Clients module by adding a structured client status system (Lead, Negotiation, Active, Project Completed, Expired, Lost, On Hold). Make client status mandatory, color-coded, filterable, and affect UI behavior. Add smart fields for sales pipeline and service interest to support a marketing agency workflow.

@@ -1,0 +1,248 @@
+✅ Message to Developer (English) — Do exactly this
+0) Core Requirement: Currency Conversion must be accurate like Google
+
+We must support multi-currency correctly and auto-convert totals to any selected display currency:
+
+Supported currencies (minimum):
+
+USD, TRY, SAR, EGP (and later add EUR, AED if needed)
+
+How it works:
+
+Every transaction/subscription/payment stores:
+
+amount (original number)
+
+currency (original currency)
+
+date
+
+The Finance page has a global selector called:
+
+Display Currency (USD/TRY/SAR/EGP)
+
+All totals, cards, tables, and KPIs must show:
+
+original amount + original currency (optional small text)
+
+converted amount in display currency (main number)
+
+1) Getting rates “like Google”
+
+We need accurate exchange rates:
+
+Use a real FX provider API (do NOT hardcode rates).
+
+Best options:
+
+exchangerate.host (free, simple) OR
+
+OpenExchangeRates / Fixer (paid but stable)
+
+Implementation rule:
+
+Fetch base rates daily (or every 6 hours).
+
+Cache them in DB (or server memory) to reduce requests and cost.
+
+If API fails, use the last cached rates.
+
+Data model:
+
+exchangeRates: { base: "USD", date: "YYYY-MM-DD", rates: { TRY: 30.1, SAR: 3.75, EGP: 48.5, ... } }
+
+Conversion formula:
+If rates are stored with base = USD:
+
+Convert from any currency A → currency B:
+
+amountInUSD = amount / rates[A] (if A ≠ USD)
+
+converted = amountInUSD * rates[B] (if B ≠ USD)
+(And handle USD directly)
+
+Important:
+
+Use rounding: show 2 decimals for currencies like USD/SAR, and 0–2 decimals for TRY/EGP (we can keep 2 decimals in UI for simplicity)
+
+2) Finance page structure (ONE page, internal sub-sections)
+
+Finance must be a single route: /finance
+Inside it, use internal Tabs:
+
+Tabs:
+
+Overview
+
+Revenues
+
+Expenses
+
+Payroll
+
+Client Finance
+
+Transactions Ledger
+
+No separate pages for payroll or client finance.
+
+3) Overview Tab (auto-converted totals)
+
+Cards must be calculated in the selected display currency:
+
+Total Income (converted)
+
+Total Expenses (converted)
+
+Net Profit (converted)
+
+Overdue Amount (converted)
+
+Payroll Remaining (converted)
+
+4) Revenues Tab
+
+Table of all income transactions:
+Columns:
+
+Client
+
+Service/Package
+
+Amount (Original)
+
+Amount (Converted to display currency)
+
+Date
+
+Month
+
+Button: Add Income
+On save:
+
+create clientPayment
+
+create transaction with type = income
+
+5) Expenses Tab
+
+Table of all expense transactions:
+Columns:
+
+Category
+
+Employee (optional)
+
+Amount (Original)
+
+Amount (Converted)
+
+Date
+
+Button: Add Expense
+Category examples:
+
+Salaries, Ads, Tools, Subscriptions, Refunds, Other
+
+6) Payroll Tab (inside finance)
+
+Payroll summary per employee (converted totals):
+For each employee:
+
+Pay type: Monthly / Per Project
+
+Salary or Rate + currency
+
+Paid this month (converted)
+
+Remaining this month (converted)
+
+Button: “Pay Now”
+
+Pay Now modal:
+
+amount + currency
+
+month
+
+optional project/service
+Save:
+
+create payrollPayment
+
+create expense transaction (category = salary)
+
+7) Client Finance Tab (inside finance)
+
+Goal: know how much each client should pay monthly, what they paid, what’s overdue
+
+Client row shows:
+
+Monthly expected (converted)
+
+Paid this month (converted)
+
+Due this month (converted)
+
+Overdue status + amount (converted)
+
+Client details drawer:
+
+Each subscription/service under the client:
+
+billing type (monthly/one-time)
+
+start date
+
+monthly fee + currency
+
+paid months
+
+remaining/overdue
+
+button “Add Payment” → creates payment + income transaction
+
+8) Transactions Ledger Tab
+
+One unified ledger:
+
+Income + Expenses + Payroll
+Each row:
+
+Type
+
+Linked entity (client/employee)
+
+Amount (original)
+
+Converted amount (display currency)
+
+Date
+
+9) Performance / Cost control (important)
+
+To reduce Replit cost:
+
+FX rate fetch should be server-side and cached:
+
+fetch once per day (or every 6 hours)
+
+store in DB
+
+UI should NOT refetch FX on every render
+
+Use React Query caching (staleTime 6h)
+
+10) Acceptance checks (must pass)
+
+Changing display currency instantly updates all totals & tables
+
+Conversion matches real market rate (same as Google or very close)
+
+No duplicated data per page; one shared store
+
+Works in Arabic + English
+
+✅ Short Arabic note you send him along with English
+
+“ركز جدًا على موضوع العملات: أي رقم يظهر في المالية لازم يتحول تلقائي للـ Display Currency اللي أختاره (USD/TRY/SAR/EGP) بمعدل حقيقي من API مع كاش، مش أرقام ثابتة.”

@@ -1,0 +1,146 @@
+Leads Modal Fix + Negotiator Field + Lead→Client→Archived Workflow (Vevoline)
+1) Date Input UI Issue (Expected Close Date)
+
+Problem:
+In the “Add Lead” modal, the Expected Close Date input looks broken (width/spacing/placeholder alignment). The date icon and the text appear misaligned and the field does not look consistent with other inputs.
+
+Required Fix:
+
+Make the date field style identical to all other inputs:
+
+Same height
+
+Same padding
+
+Placeholder aligned correctly
+
+Icon aligned correctly (RTL/LTR aware)
+
+Clicking anywhere in the date input (not only the icon) must open the date picker
+
+Apply the same DatePicker component used globally in the dashboard
+
+✅ Use one shared DatePicker component across all forms, including Leads.
+
+2) Add “Negotiator / Sales Owner” Field in Lead
+
+Requirement:
+In the Lead form, add a field:
+
+Negotiator / Responsible Person (المتفاوض / المسؤول عن الصفقة)
+
+Field behavior:
+
+Dropdown of existing team members (Employees)
+
+Optional text input fallback if no employees exist
+
+Save it as leadOwnerId (or negotiatorId)
+
+Display it on Leads list/cards as a small label
+
+This helps us know who is handling the negotiation.
+
+3) Convert Lead to Confirmed Client (One Click)
+
+Requirement:
+From the Lead details (or lead row menu), add an action:
+
+✅ Convert to Confirmed Client
+
+What happens when converting:
+
+Lead status becomes WON (or “Converted”)
+
+A new Confirmed Client record is created automatically
+
+Carry over these fields:
+
+Name
+
+Company
+
+Email
+
+Phone
+
+Country
+
+Notes
+
+Negotiator/Owner becomes assigned owner in the confirmed client
+
+Then open the Confirmed Client “Add First Service” step:
+
+Select package/service
+
+Start date / due date
+
+Assigned staff
+
+Price + currency
+
+So conversion is fast and realistic.
+
+4) Archive Confirmed Client When Work Ends
+
+Requirement:
+When a confirmed client has no active work anymore, we need an “Archived” state.
+
+Add a client lifecycle rule:
+
+If all client services are completed OR the contract ends → user can click:
+✅ Archive Client
+
+Archive behavior:
+
+Client becomes ARCHIVED
+
+Hidden from default “Confirmed Clients” list
+
+Accessible in a separate tab/filter: Archived Clients
+
+Archived clients are read-only by default (optional), but admin can restore
+
+✅ Add also:
+
+“Restore Client” action to unarchive if needed.
+
+Recommended Statuses (For Clarity)
+Lead pipeline stages:
+
+New
+
+Contacted
+
+Proposal Sent
+
+Negotiation
+
+Won (Converted)
+
+Lost
+
+Confirmed Client statuses:
+
+Active
+
+On Hold
+
+Completed
+
+Expired
+
+Archived
+
+Acceptance Criteria
+
+This is complete only if:
+
+The date field in Lead modal is visually correct + clickable on full input
+
+Leads include “Negotiator/Owner” field linked to employees
+
+There is a “Convert to Confirmed Client” action with field mapping
+
+Confirmed clients can be archived and shown in “Archived Clients”

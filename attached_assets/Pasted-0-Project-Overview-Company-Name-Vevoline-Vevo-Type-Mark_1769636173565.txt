@@ -1,0 +1,377 @@
+0️⃣ Project Overview
+
+Company Name: Vevoline (Vevo / فيفو)
+Type: Marketing Agency Dashboard
+Goal: One system to manage:
+
+Goals
+
+Clients
+
+Packages
+
+Invoices
+
+Finance
+
+Employees
+
+Calendar
+
+Permissions
+
+1️⃣ Global Requirements (VERY IMPORTANT)
+🌐 Languages
+
+Default language: Arabic (RTL)
+
+Secondary language: English (LTR)
+
+Language switcher in header
+
+Switching language must:
+
+Change text
+
+Change layout direction (RTL / LTR)
+
+Happen instantly (no reload)
+
+Save user preference (localStorage or user profile)
+
+💱 Currencies
+
+Supported currencies:
+
+TRY (Turkish Lira)
+
+USD (US Dollar)
+
+EUR (Euro)
+
+SAR (Saudi Riyal)
+
+Rules:
+
+Default currency selectable from settings
+
+Financial goals & invoices can choose currency
+
+Values displayed based on selected currency
+
+👤 Users & Roles
+Admin (Owner – Osama)
+
+Full access
+
+Manage users & permissions
+
+View all finance
+
+Team Members
+
+Added via email
+
+Permissions controlled per user:
+
+View dashboard
+
+Manage goals
+
+Manage clients
+
+Manage invoices
+
+View finance
+
+View employees
+
+2️⃣ Layout & Navigation
+Sidebar
+
+Dashboard
+
+Goals
+
+Clients
+
+Packages
+
+Invoices
+
+Employees
+
+Calendar
+
+Finance
+
+Settings
+
+Activity Log
+
+Sidebar must flip correctly in RTL/LTR.
+
+3️⃣ GOALS PAGE (MAIN FOCUS)
+🎯 Goals Page Header
+
+Title: Goals
+
+Subtitle: “Track and manage your monthly goals”
+
+Button: Add Goal
+⚠️ Button must NEVER become invisible on hover
+
+4️⃣ Month & Year Selector (NEW DESIGN – VERY IMPORTANT)
+❌ What we DO NOT want:
+
+No calendar icons only
+
+No heavy dropdowns
+
+No multiple years displayed in a row
+
+✅ What we WANT:
+Year Selector
+
+Show only one year (example: 2026)
+
+Next to it a dropdown arrow
+
+Clicking it opens a list of years:
+
+Past years + at least 5 future years
+
+Checkmark:
+
+Must be placed in a dedicated space
+
+NOT on top of the text
+
+LTR: checkmark on left
+
+RTL: checkmark on right
+
+Month Selector
+
+Grid of months (Jan → Dec)
+
+Entire month button is clickable
+
+Selected month highlighted
+
+Hover state clear
+
+Months UI is GOOD → keep it
+
+5️⃣ Goals Summary Section
+
+Show 4 cards:
+
+Total Goals
+
+Achieved
+
+In Progress
+
+Completion %
+
+Clean, minimal, no heavy borders.
+
+6️⃣ Goals List Design
+
+Clean goal cards (not heavy)
+
+Each card shows:
+
+Icon
+
+Goal name
+
+Progress bar
+
+Status badge
+
+Click card → open details (drawer or modal)
+
+7️⃣ Add Goal Modal (VERY IMPORTANT)
+Required Fields
+
+Month (year + month selector – same style as page)
+
+Goal Type
+
+Goal Name
+
+Target
+
+Current (optional)
+
+Icon (optional)
+
+Notes (optional)
+
+Status
+
+Responsible person (optional)
+
+8️⃣ Goal Types System (STRUCTURED)
+Goal Types (Dropdown)
+
+Financial (Revenue)
+
+Clients
+
+Leads
+
+Projects
+
+Performance (Percentage)
+
+Custom
+
+Dynamic Behavior per Type
+💰 Financial (Revenue)
+
+Currency selector (TRY / USD / EUR / SAR)
+
+Target amount
+
+Current amount
+
+Icon suggestions: money, chart
+
+Color theme: brand purple / green
+
+👥 Clients
+
+Target number
+
+Current number
+
+Optional country selector
+
+Icon: users / globe
+
+Color: blue
+
+🎯 Leads
+
+Target number
+
+Icon: target / phone
+
+Color: teal
+
+🗂 Projects
+
+Target number
+
+Icon: folder / tools
+
+Color: indigo
+
+📊 Performance
+
+Target %
+
+Current %
+
+Icon: percent / chart
+
+Color: orange
+
+⚙ Custom
+
+Flexible fields
+
+Manual progress
+
+Icon: star / settings
+
+Neutral color
+
+9️⃣ Icon Picker Rules
+
+Icons are optional
+
+Default state: neutral (gray)
+
+Hover: subtle highlight
+
+Selected: brand color
+
+❌ No random purple icons
+
+🔴 Red color ONLY for:
+
+Errors
+
+Critical / failed status
+
+Not archived items
+
+🔴 Checkmark Rules (GLOBAL FIX)
+
+Checkmark must NEVER overlap text
+
+Must have fixed space
+
+RTL/LTR aware
+
+Same icon style everywhere
+
+10️⃣ Button & Hover Rules (GLOBAL)
+
+Buttons must always be readable
+
+If background becomes white on hover:
+
+Text & icon must become dark
+
+Apply to ALL buttons & icon buttons
+
+11️⃣ RTL / Arabic Rules (CRITICAL)
+
+Arabic is default
+
+Full RTL layout (not only text)
+
+Flex/grid must flip correctly
+
+Sidebar, dropdowns, modals tested in Arabic
+
+Arabic text must be clean and readable
+
+12️⃣ Dark Mode
+
+Modern dark colors
+
+No pure black
+
+Cards readable
+
+Icons visible
+
+Same rules apply for RTL/LTR
+
+13️⃣ Final Acceptance Criteria
+
+The dashboard is accepted ONLY if:
+
+Arabic loads by default
+
+No broken layout in RTL
+
+Checkmarks never overlap text
+
+Goals support money & non-money
+
+Year/month selection feels clean
+
+Buttons never disappear on hover
+
+Icons look consistent and professional
+
+📌 MASTER PROMPT (انسخه زي ما هو)
+
+Build a bilingual (Arabic RTL default, English LTR secondary) admin dashboard for a marketing agency called Vevoline (Vevo). Implement a clean goals management system with a modern year/month selector, structured goal types (financial, clients, leads, projects, performance, custom), dynamic form fields, optional icon picker, currency support, proper RTL handling, consistent checkmark positioning, readable hover states, and a professional UI aligned with Vevoline branding. Ensure scalability, clean UX, and dark mode support.

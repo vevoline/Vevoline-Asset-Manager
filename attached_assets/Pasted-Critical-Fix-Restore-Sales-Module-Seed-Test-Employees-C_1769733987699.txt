@@ -1,0 +1,189 @@
+Critical Fix: Restore Sales Module + Seed Test Employees + Connect All Pages to One Shared Data Store
+1) Sales Module Was Removed — Restore It
+
+Issue:
+The Sales page/module that we requested was removed or not implemented.
+
+Requirement:
+Add back the Sales module in the sidebar:
+✅ Sales (المبيعات)
+
+Sales module must include:
+
+Monthly leaderboard/ranking
+
+Targets per sales employee (clients target + revenue target)
+
+This month KPIs (revenue, confirmed clients, leads, conversion rate)
+
+Last month vs this month comparison
+
+Click employee → open employee profile (or link to Employees page)
+
+All numbers must be calculated from Leads/Clients/Invoices data.
+
+2) Seed Test Employees (Mandatory)
+
+Employees page must not be empty. Create test employees like:
+
+Sales:
+
+Ahmed (Sales Manager)
+
+Sara (Sales Rep)
+
+Delivery / Operations:
+
+Mustafa (Web Designer)
+
+Alaa (Developer)
+
+Khaled (Account Manager)
+
+Noor (Graphic Designer)
+
+Each employee must have:
+
+Name (Arabic + English)
+
+Email
+
+Role/Job title
+
+Department (Sales / Delivery / Admin)
+
+Status Active/Inactive
+
+3) Main Problem: Pages Are NOT Connected (Each page has different data)
+
+Issue:
+Dashboard, Employees, Clients, Packages, etc. are using separate/local state, so data changes are not reflected across pages. This is wrong.
+
+Requirement:
+Implement a Single Source of Truth (one shared store) so that:
+
+Adding a client updates Dashboard counts immediately
+
+Assigning employees in Clients/Services updates Employees page (“Currently working on”)
+
+Packages created in Packages page appear in Client service dropdowns
+
+Leads and confirmed clients update Sales KPIs and ranking automatically
+
+Implementation requirement (Frontend-only mock):
+Use a global store via:
+
+React Context + Reducer OR Zustand
+
+Persist in LocalStorage (or IndexedDB) so data doesn’t disappear on refresh
+
+✅ NO page should have its own isolated data store.
+
+4) Employees Page (Build it exactly as requested)
+
+Employees module must include:
+
+A) Employees list page
+
+Search + filter by department (Sales / Delivery / Admin)
+
+Show each employee card row:
+
+Name
+
+Role
+
+Email
+
+Department badge
+
+B) Employee details (profile drawer/modal/page)
+
+Show:
+
+Name + Role + Email + Phone (optional)
+
+Department
+
+Status
+
+Summary cards:
+
+Active clients count
+
+Active services count
+
+Overdue count
+
+Due this week count
+
+C) “Currently Working On” section (for non-sales only)
+
+List active assignments:
+
+Client/company name
+
+Service name
+
+Status
+
+Start date / Due date
+
+D) Sales employees exception
+
+Sales employees still appear in Employees list,
+but inside their profile show:
+
+Leads assigned
+
+Confirmed clients acquired this month
+
+Revenue this month
+
+Link button: “Open Sales Module”
+
+5) Make All Employee Chips Clickable Everywhere
+
+Anywhere we show employee chips (Sales/Assigned/Service assignees), clicking must open employee profile.
+
+This includes:
+
+Clients page
+
+Services list inside client
+
+Sales leaderboard
+
+Dashboard (if shown)
+
+6) Add Test Data Across Pages (To validate linking)
+
+Create test records:
+
+2 leads assigned to Ahmed & Sara
+
+2 confirmed clients acquired this month
+
+Each confirmed client has 1–2 services assigned to delivery employees (Mustafa/Alaa)
+
+Then verify:
+
+Dashboard updates totals
+
+Sales module ranking updates
+
+Employees “Currently working on” updates
+
+7) Acceptance Criteria
+
+This is complete ONLY if:
+
+Sales module is restored and visible in sidebar
+
+Test employees exist
+
+All pages share the same data store (no isolated page state)
+
+Adding/editing in one page reflects everywhere instantly
+
+Employees page works as specified (including “currently working on” and sales exception)

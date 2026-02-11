@@ -1,0 +1,126 @@
+What framework are you using for the dashboard?
+(React / Next.js / Vue / plain HTML?)
+
+Are you using TypeScript or JavaScript only؟
+
+What UI library is used?
+(Shadcn UI / MUI / Ant Design / Custom components?)
+
+Is the dashboard SPA or SSR؟
+
+How do you handle RTL / LTR switching (Arabic / English)؟
+
+Where is the theme logic (dark / light) implemented؟
+
+2️⃣ إدارة الحالة (State Management)
+
+How is data stored globally?
+(Context API / Redux / Zustand / React Query?)
+
+Is there one global store or multiple stores؟
+
+How do pages share the same data (clients, finance, employees)؟
+
+Are you caching data or recalculating every render؟
+
+3️⃣ الباك إند (Backend)
+
+What backend are you using?
+(Node.js / Express / NestJS / Serverless?)
+
+Is there a real backend or mock data only؟
+
+Are APIs REST or GraphQL؟
+
+Where is authentication handled (backend or frontend)?
+
+4️⃣ قاعدة البيانات (Database)
+
+What database is used?
+(PostgreSQL / MongoDB / MySQL / SQLite?)
+
+What ORM are you using?
+(Prisma / Sequelize / Mongoose?)
+
+Are relations used properly?
+
+clients → services
+
+clients → payments
+
+employees → salaries
+
+Is there one source of truth for each entity?
+
+5️⃣ تسجيل الدخول والصلاحيات (Auth & Roles)
+
+How is authentication implemented?
+(JWT / Sessions / Cookies?)
+
+Where are passwords stored and how are they encrypted?
+
+Do employees have roles & permissions?
+
+Can you restrict pages based on role (Admin / Sales / Tech)?
+
+Why logout is not working – where is session cleared?
+
+6️⃣ الإيميلات (Forgot Password & Invites)
+
+What email service is used?
+(Gmail SMTP / SendGrid / Resend?)
+
+Where is SMTP configured?
+
+Is email sending handled server-side?
+
+Why reset password email is not sent?
+
+Do employees receive invitation emails with login credentials?
+
+7️⃣ المالية والعملات (Finance & Currency)
+
+How are currencies stored?
+
+Is conversion dynamic or hardcoded?
+
+What API is used for exchange rates?
+
+How often are exchange rates updated?
+
+Is conversion done before or after calculations?
+
+8️⃣ الرواتب (Payroll)
+
+Are salaries stored as static values or calculated from transactions?
+
+Where are salary payments saved?
+
+Can salaries be partially paid?
+
+How is remaining salary calculated?
+
+9️⃣ تتبع العمل (Work Tracking)
+
+How are package tasks stored?
+(posts / reels / videos / websites)
+
+How do you calculate progress percentage?
+
+How is completion status synced with:
+
+Clients page
+
+Work Tracking
+
+Dashboard summary
+
+🔟 الأداء والتكلفة (Important for Replit 💸)
+
+Why is Replit credit usage high?
+
+Are unnecessary re-renders happening?
+
+Are you using polling instead of proper state updates?
+
+Is backend running continuously without need?
